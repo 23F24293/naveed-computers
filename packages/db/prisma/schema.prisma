@@ -1,0 +1,254 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  MANAGER
+  STAFF
+}
+
+enum Condition {
+  NEW
+  USED
+  OPEN_BOX
+}
+
+enum ProductStatus {
+  PUBLISHED
+  DRAFT
+  OUT_OF_STOCK
+}
+
+enum OrderStatus {
+  NEW
+  CONFIRMED
+  BUILDING
+  TESTING
+  SHIPPED
+  DELIVERED
+  RETURNED
+}
+
+enum PaymentMethod {
+  COD
+  BANK_TRANSFER
+  JAZZCASH
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+  SALE_PRICE
+}
+
+enum DiscountScope {
+  PRODUCT
+  CATEGORY
+  BRAND
+  ALL
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  slotLabel   String
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  featured  Boolean   @default(true)
+  products  Product[]
+}
+
+model Product {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  sku          String        @unique
+  name         String
+  brandName    String
+  brand        Brand?        @relation(fields: [brandId], references: [id])
+  brandId      String?
+  categorySlug String
+  category     Category?     @relation(fields: [categoryId], references: [id])
+  categoryId   String?
+  price        Int
+  compareAt    Int?
+  stock        Int           @default(0)
+  condition    Condition     @default(NEW)
+  status       ProductStatus @default(PUBLISHED)
+  warranty     String
+  highlights   String[]
+  specs        Json
+  description  String
+  images       String[]
+  rating       Float         @default(4.8)
+  reviewCount  Int           @default(0)
+  featured     Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model PrebuiltBuild {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tier        String
+  tagline     String
+  price       Int
+  compareAt   Int?
+  cpu         String
+  gpu         String
+  ram         String
+  storage     String
+  motherboard String
+  psu         String
+  pcCase      String
+  cooler      String
+  parts       Json
+  fps         Json
+  inStock     Boolean  @default(true)
+  featured    Boolean  @default(true)
+  warranty    String   @default("1 Year Build + Brand Warranties")
+  createdAt   DateTime @default(now())
+}
+
+model DiscountRule {
+  id        String        @id @default(cuid())
+  title     String
+  type      DiscountType
+  value     Int
+  scope     DiscountScope
+  target    String?
+  startsAt  DateTime?
+  endsAt    DateTime?
+  active    Boolean       @default(true)
+  createdAt DateTime      @default(now())
+}
+
+model Coupon {
+  id         String    @id @default(cuid())
+  code       String    @unique
+  type       String
+  value      Int
+  minOrder   Int       @default(0)
+  usageLimit Int?
+  usedCount  Int       @default(0)
+  expiresAt  DateTime?
+  active     Boolean   @default(true)
+}
+
+model BundleDeal {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  title       String
+  subtitle    String
+  items       Json
+  bundlePrice Int
+  regularSum  Int
+  active      Boolean @default(true)
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  email     String?
+  city      String
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  orderNumber    String        @unique
+  customer       Customer?     @relation(fields: [customerId], references: [id])
+  customerId     String?
+  customerName   String
+  phone          String
+  email          String?
+  city           String
+  address        String
+  paymentMethod  PaymentMethod @default(COD)
+  codVerified    Boolean       @default(false)
+  courier        String?
+  trackingNumber String?
+  couponCode     String?
+  subtotal       Int
+  deliveryFee    Int
+  discount       Int           @default(0)
+  total          Int
+  status         OrderStatus   @default(NEW)
+  notes          String?
+  items          OrderItem[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   String
+  itemType  String
+  itemSlug  String
+  title     String
+  price     Int
+  qty       Int
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  target    String
+  author    String
+  city      String
+  rating    Int
+  comment   String
+  verified  Boolean  @default(true)
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+}
+
+model CityDelivery {
+  id          String  @id @default(cuid())
+  city        String  @unique
+  fee         Int
+  eta         String
+  codLimit    Int     @default(500000)
+  active      Boolean @default(true)
+}
+
+model StaffUser {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(STAFF)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  detail    String
+  createdAt DateTime @default(now())
+}
+
+model SiteConfig {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

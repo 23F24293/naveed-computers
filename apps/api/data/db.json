@@ -1,0 +1,1356 @@
+{
+  "categories": [
+    {
+      "slug": "graphics-cards",
+      "name": "Graphics Cards",
+      "slotLabel": "PCIE ×16",
+      "description": "RTX 50-series, RTX 40-series, and Radeon RX GPUs tested and boxed with official warranty.",
+      "featuredOnBoard": true
+    },
+    {
+      "slug": "processors",
+      "name": "Processors",
+      "slotLabel": "CPU SOCKET",
+      "description": "AMD Ryzen AM4/AM5 and Intel Core Ultra / 14th Gen processors.",
+      "featuredOnBoard": true
+    },
+    {
+      "slug": "motherboards",
+      "name": "Motherboards",
+      "slotLabel": "CHIPSET PCB",
+      "description": "B650, X870, B760, and Z790 boards with solid VRM cooling.",
+      "featuredOnBoard": false
+    },
+    {
+      "slug": "memory",
+      "name": "Memory",
+      "slotLabel": "DIMM A1–B2",
+      "description": "High-speed DDR4 & DDR5 kits tuned for EXPO and XMP profiles.",
+      "featuredOnBoard": true
+    },
+    {
+      "slug": "storage",
+      "name": "Storage",
+      "slotLabel": "M.2 NVME",
+      "description": "PCIe Gen4 and Gen5 NVMe SSDs from Samsung, WD, and Kingston.",
+      "featuredOnBoard": true
+    },
+    {
+      "slug": "power-supplies",
+      "name": "Power Supplies",
+      "slotLabel": "ATX 3.1 PSU",
+      "description": "80+ Bronze & Gold modular power supplies with surge protection.",
+      "featuredOnBoard": false
+    },
+    {
+      "slug": "cases",
+      "name": "Cases & Cooling",
+      "slotLabel": "SYS_FAN",
+      "description": "High-airflow panoramic tempered glass cases and ARGB fans.",
+      "featuredOnBoard": true
+    },
+    {
+      "slug": "coolers",
+      "name": "CPU Coolers",
+      "slotLabel": "AIO / TOWER",
+      "description": "240mm/360mm liquid AIOs and dual-tower air coolers.",
+      "featuredOnBoard": false
+    },
+    {
+      "slug": "monitors",
+      "name": "Monitors",
+      "slotLabel": "DISPLAY I/O",
+      "description": "180Hz–360Hz IPS and OLED gaming displays.",
+      "featuredOnBoard": true
+    },
+    {
+      "slug": "peripherals",
+      "name": "Peripherals",
+      "slotLabel": "USB / HID",
+      "description": "Mechanical keyboards, lightweight wireless mice, and studio headsets.",
+      "featuredOnBoard": false
+    }
+  ],
+  "brands": [
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA",
+      "country": "USA",
+      "featured": true
+    },
+    {
+      "slug": "amd",
+      "name": "AMD",
+      "country": "USA",
+      "featured": true
+    },
+    {
+      "slug": "intel",
+      "name": "INTEL",
+      "country": "USA",
+      "featured": true
+    },
+    {
+      "slug": "asus-rog",
+      "name": "ASUS ROG",
+      "country": "Taiwan",
+      "featured": true
+    },
+    {
+      "slug": "msi",
+      "name": "MSI",
+      "country": "Taiwan",
+      "featured": true
+    },
+    {
+      "slug": "gigabyte",
+      "name": "GIGABYTE",
+      "country": "Taiwan",
+      "featured": true
+    },
+    {
+      "slug": "corsair",
+      "name": "CORSAIR",
+      "country": "USA",
+      "featured": true
+    },
+    {
+      "slug": "nzxt",
+      "name": "NZXT",
+      "country": "USA",
+      "featured": true
+    },
+    {
+      "slug": "samsung",
+      "name": "SAMSUNG",
+      "country": "Korea",
+      "featured": true
+    },
+    {
+      "slug": "lian-li",
+      "name": "LIAN LI",
+      "country": "Taiwan",
+      "featured": true
+    },
+    {
+      "slug": "zotac",
+      "name": "ZOTAC",
+      "country": "Hong Kong",
+      "featured": false
+    }
+  ],
+  "products": [
+    {
+      "id": "prd-gpu-5070",
+      "slug": "asus-dual-rtx-5070",
+      "sku": "NC-GPU-5070",
+      "name": "ASUS Dual GeForce RTX 5070 OC 12GB",
+      "brand": "ASUS ROG",
+      "category": "graphics-cards",
+      "price": 330000,
+      "compareAt": 350000,
+      "stock": 6,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Official Local Warranty",
+      "highlights": [
+        "12GB GDDR7",
+        "DLSS 4 Frame Gen",
+        "Dual Axial-Tech Fans"
+      ],
+      "specs": {
+        "vram": "12GB GDDR7",
+        "tdp": 250,
+        "gpuLengthMm": 267,
+        "boostClock": "2542 MHz"
+      },
+      "description": "Compact dual-fan RTX 5070 tuned for quiet 1440p Ultra gaming with full DLSS 4 support.",
+      "rating": 4.9,
+      "reviewCount": 18,
+      "featured": true,
+      "onSale": true
+    },
+    {
+      "id": "prd-gpu-5060",
+      "slug": "msi-ventus-rtx-5060",
+      "sku": "NC-GPU-5060",
+      "name": "MSI GeForce RTX 5060 Ventus 2X 8GB",
+      "brand": "MSI",
+      "category": "graphics-cards",
+      "price": 138000,
+      "compareAt": 148000,
+      "stock": 11,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Distributor Warranty",
+      "highlights": [
+        "8GB GDDR7",
+        "1080p High-FPS King",
+        "Zero Frozr Fan Stop"
+      ],
+      "specs": {
+        "vram": "8GB GDDR7",
+        "tdp": 145,
+        "gpuLengthMm": 235,
+        "boostClock": "2497 MHz"
+      },
+      "description": "Ideal 1080p competitive esports GPU delivering 300+ FPS in Valorant and smooth ray tracing.",
+      "rating": 4.8,
+      "reviewCount": 24,
+      "featured": true,
+      "onSale": true
+    },
+    {
+      "id": "prd-gpu-3060",
+      "slug": "zotac-rtx-3060-12gb",
+      "sku": "NC-GPU-3060",
+      "name": "ZOTAC Gaming RTX 3060 Twin Edge 12GB",
+      "brand": "ZOTAC",
+      "category": "graphics-cards",
+      "price": 88000,
+      "compareAt": 96000,
+      "stock": 9,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "1 Year Local Warranty",
+      "highlights": [
+        "12GB GDDR6",
+        "Best Value 1080p",
+        "Compact Dual-Fan"
+      ],
+      "specs": {
+        "vram": "12GB GDDR6",
+        "tdp": 170,
+        "gpuLengthMm": 224,
+        "boostClock": "1807 MHz"
+      },
+      "description": "The Pakistani budget builder's favorite 12GB card for gaming, editing, and AI workloads.",
+      "rating": 4.9,
+      "reviewCount": 41,
+      "featured": false,
+      "onSale": true
+    },
+    {
+      "id": "prd-gpu-5080",
+      "slug": "gigabyte-gaming-oc-rtx-5080",
+      "sku": "NC-GPU-5080",
+      "name": "Gigabyte GeForce RTX 5080 Gaming OC 16GB",
+      "brand": "GIGABYTE",
+      "category": "graphics-cards",
+      "price": 495000,
+      "stock": 3,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Official Warranty",
+      "highlights": [
+        "16GB GDDR7",
+        "4K Ultra & 3D Rendering",
+        "Vapor Chamber"
+      ],
+      "specs": {
+        "vram": "16GB GDDR7",
+        "tdp": 360,
+        "gpuLengthMm": 332,
+        "boostClock": "2685 MHz"
+      },
+      "description": "Flagship triple-fan cooling powerhouse built for 4K high-refresh gaming and Unreal Engine.",
+      "rating": 5,
+      "reviewCount": 7,
+      "featured": true
+    },
+    {
+      "id": "prd-cpu-5600",
+      "slug": "amd-ryzen-5-5600",
+      "sku": "NC-CPU-5600",
+      "name": "AMD Ryzen 5 5600 (6C/12T)",
+      "brand": "AMD",
+      "category": "processors",
+      "price": 34500,
+      "compareAt": 38000,
+      "stock": 19,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "1 Year Local Warranty",
+      "highlights": [
+        "AM4 Socket",
+        "6 Cores 12 Threads",
+        "Up to 4.4 GHz"
+      ],
+      "specs": {
+        "socket": "AM4",
+        "tdp": 65,
+        "cores": "6C / 12T",
+        "boostClock": "4.4 GHz"
+      },
+      "description": "Unbeatable entry-level gaming CPU with Wraith Stealth cooler compatibility.",
+      "rating": 4.9,
+      "reviewCount": 62,
+      "onSale": true
+    },
+    {
+      "id": "prd-cpu-7600",
+      "slug": "amd-ryzen-5-7600",
+      "sku": "NC-CPU-7600",
+      "name": "AMD Ryzen 5 7600 (6C/12T AM5)",
+      "brand": "AMD",
+      "category": "processors",
+      "price": 62000,
+      "stock": 12,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "3 Years Official Warranty",
+      "highlights": [
+        "AM5 Platform",
+        "DDR5 & PCIe 5.0",
+        "5.1 GHz Boost"
+      ],
+      "specs": {
+        "socket": "AM5",
+        "tdp": 65,
+        "cores": "6C / 12T",
+        "boostClock": "5.1 GHz"
+      },
+      "description": "Future-proof AM5 processor with cool 65W efficiency and upgradability through Ryzen 9000.",
+      "rating": 4.9,
+      "reviewCount": 29
+    },
+    {
+      "id": "prd-cpu-7800x3d",
+      "slug": "ryzen-7-7800x3d",
+      "sku": "NC-CPU-7800X3D",
+      "name": "AMD Ryzen 7 7800X3D 3D V-Cache",
+      "brand": "AMD",
+      "category": "processors",
+      "price": 128000,
+      "compareAt": 142000,
+      "stock": 7,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "3 Years Official Warranty",
+      "highlights": [
+        "8 Cores 16 Threads",
+        "96MB L3 V-Cache",
+        "AM5 Socket"
+      ],
+      "specs": {
+        "socket": "AM5",
+        "tdp": 120,
+        "cores": "8C / 16T",
+        "boostClock": "5.0 GHz"
+      },
+      "description": "Legendary esports gaming chip delivering insane frame pacing in competitive titles.",
+      "rating": 5,
+      "reviewCount": 33,
+      "featured": true,
+      "onSale": true
+    },
+    {
+      "id": "prd-cpu-14400f",
+      "slug": "intel-core-i5-14400f",
+      "sku": "NC-CPU-14400F",
+      "name": "Intel Core i5-14400F (10C/16T)",
+      "brand": "INTEL",
+      "category": "processors",
+      "price": 56000,
+      "stock": 14,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "3 Years Official Warranty",
+      "highlights": [
+        "LGA1700 Socket",
+        "10 Cores (6P+4E)",
+        "4.7 GHz Turbo"
+      ],
+      "specs": {
+        "socket": "LGA1700",
+        "tdp": 65,
+        "cores": "10C / 16T",
+        "boostClock": "4.7 GHz"
+      },
+      "description": "Balanced multitasking and gaming CPU for mid-range RTX 5060 and 5070 builds.",
+      "rating": 4.8,
+      "reviewCount": 19
+    },
+    {
+      "id": "prd-mobo-b550",
+      "slug": "msi-b550m-pro-vdh-wifi",
+      "sku": "NC-MB-B550M",
+      "name": "MSI B550M PRO-VDH WiFi",
+      "brand": "MSI",
+      "category": "motherboards",
+      "price": 36500,
+      "stock": 10,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Official Warranty",
+      "highlights": [
+        "AM4 Socket",
+        "DDR4 Dual Channel",
+        "Built-in Wi-Fi"
+      ],
+      "specs": {
+        "socket": "AM4",
+        "ramType": "DDR4",
+        "chipset": "B550",
+        "formFactor": "mATX"
+      },
+      "description": "Reliable AM4 micro-ATX motherboard with dual M.2 slots and Wi-Fi.",
+      "rating": 4.8,
+      "reviewCount": 31
+    },
+    {
+      "id": "prd-mobo-b650",
+      "slug": "asus-tuf-b650m-plus-wifi",
+      "sku": "NC-MB-B650M",
+      "name": "ASUS TUF Gaming B650M-Plus WiFi",
+      "brand": "ASUS ROG",
+      "category": "motherboards",
+      "price": 68000,
+      "stock": 8,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "3 Years Official Warranty",
+      "highlights": [
+        "AM5 Socket",
+        "DDR5 Support",
+        "12+2 DrMOS VRM"
+      ],
+      "specs": {
+        "socket": "AM5",
+        "ramType": "DDR5",
+        "chipset": "B650",
+        "formFactor": "mATX"
+      },
+      "description": "Military-grade AM5 board with PCIe 5.0 M.2, 2.5G LAN, and Wi-Fi 6.",
+      "rating": 4.9,
+      "reviewCount": 22
+    },
+    {
+      "id": "prd-mobo-b760",
+      "slug": "gigabyte-b760m-aorus-elite",
+      "sku": "NC-MB-B760M",
+      "name": "Gigabyte B760M AORUS Elite AX",
+      "brand": "GIGABYTE",
+      "category": "motherboards",
+      "price": 59500,
+      "stock": 7,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Official Warranty",
+      "highlights": [
+        "LGA1700 Socket",
+        "DDR5 Ready",
+        "Wi-Fi 6E + 2.5GbE"
+      ],
+      "specs": {
+        "socket": "LGA1700",
+        "ramType": "DDR5",
+        "chipset": "B760",
+        "formFactor": "mATX"
+      },
+      "description": "Clean armored VRM heatsink design ready for Intel 13th and 14th Gen builds.",
+      "rating": 4.8,
+      "reviewCount": 15
+    },
+    {
+      "id": "prd-ram-ddr4",
+      "slug": "corsair-vengeance-lpx-16gb-ddr4",
+      "sku": "NC-RAM-LPX16",
+      "name": "Corsair Vengeance LPX 16GB (2×8GB) 3200MHz",
+      "brand": "CORSAIR",
+      "category": "memory",
+      "price": 13500,
+      "stock": 25,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "Lifetime Limited Warranty",
+      "highlights": [
+        "DDR4 3200MHz",
+        "CL16 Low Profile",
+        "Dual Channel"
+      ],
+      "specs": {
+        "ramType": "DDR4",
+        "capacity": "16GB (2×8GB)",
+        "speed": "3200 MT/s"
+      },
+      "description": "Rock-solid DDR4 dual-channel kit for Ryzen 5000 and budget builds.",
+      "rating": 4.9,
+      "reviewCount": 54
+    },
+    {
+      "id": "prd-ram-ddr5",
+      "slug": "corsair-vengeance-32",
+      "sku": "NC-RAM-RGB32",
+      "name": "Corsair Vengeance RGB 32GB (2×16GB) DDR5",
+      "brand": "CORSAIR",
+      "category": "memory",
+      "price": 38500,
+      "compareAt": 44000,
+      "stock": 16,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "Lifetime Limited Warranty",
+      "highlights": [
+        "DDR5 6000 MT/s",
+        "EXPO + XMP 3.0",
+        "10-Zone ARGB"
+      ],
+      "specs": {
+        "ramType": "DDR5",
+        "capacity": "32GB (2×16GB)",
+        "speed": "6000 MT/s"
+      },
+      "description": "Sweet-spot 6000MHz CL30 DDR5 kit with addressable RGB lighting.",
+      "rating": 4.9,
+      "reviewCount": 28,
+      "featured": true,
+      "onSale": true
+    },
+    {
+      "id": "prd-ssd-nv2",
+      "slug": "samsung-980-1tb-nvme",
+      "sku": "NC-SSD-980-1TB",
+      "name": "Samsung 990 EVO Plus 1TB NVMe",
+      "brand": "SAMSUNG",
+      "category": "storage",
+      "price": 26500,
+      "stock": 22,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Official Warranty",
+      "highlights": [
+        "1TB Capacity",
+        "7150 MB/s Read",
+        "PCIe 4.0 x4"
+      ],
+      "specs": {
+        "capacity": "1TB",
+        "speed": "7150 MB/s"
+      },
+      "description": "Lightning-fast boot and game load times with Samsung V-NAND reliability.",
+      "rating": 4.9,
+      "reviewCount": 37
+    },
+    {
+      "id": "prd-ssd-990pro",
+      "slug": "samsung-990-pro-2tb",
+      "sku": "NC-SSD-990PRO",
+      "name": "Samsung 990 PRO 2TB NVMe Gen4",
+      "brand": "SAMSUNG",
+      "category": "storage",
+      "price": 52000,
+      "compareAt": 58000,
+      "stock": 0,
+      "condition": "NEW",
+      "status": "OUT_OF_STOCK",
+      "warranty": "3 Years Official Warranty",
+      "highlights": [
+        "2TB Gen4 NVMe",
+        "7450 MB/s Read",
+        "Nickel Heat Spreader"
+      ],
+      "specs": {
+        "capacity": "2TB",
+        "speed": "7450 MB/s"
+      },
+      "description": "Flagship PCIe 4.0 SSD built for heavy 4K video editing and huge game libraries.",
+      "rating": 5,
+      "reviewCount": 16,
+      "onSale": true
+    },
+    {
+      "id": "prd-psu-650",
+      "slug": "corsair-cx650-bronze",
+      "sku": "NC-PSU-CX650",
+      "name": "Corsair CX650 650W 80+ Bronze",
+      "brand": "CORSAIR",
+      "category": "power-supplies",
+      "price": 19500,
+      "stock": 15,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "3 Years Official Warranty",
+      "highlights": [
+        "650W Continuous",
+        "80+ Bronze",
+        "Silent 120mm Fan"
+      ],
+      "specs": {
+        "wattage": 650,
+        "efficiency": "80+ Bronze"
+      },
+      "description": "Clean stable power for RTX 3060 and RTX 5060 builds.",
+      "rating": 4.8,
+      "reviewCount": 44
+    },
+    {
+      "id": "prd-psu-850",
+      "slug": "msi-mag-a850gl-pcie5",
+      "sku": "NC-PSU-A850GL",
+      "name": "MSI MAG A850GL PCIe 5.1 850W Gold",
+      "brand": "MSI",
+      "category": "power-supplies",
+      "price": 36500,
+      "stock": 9,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "5 Years Official Warranty",
+      "highlights": [
+        "850W Full Modular",
+        "ATX 3.1 + 12V-2x6",
+        "80+ Gold"
+      ],
+      "specs": {
+        "wattage": 850,
+        "efficiency": "80+ Gold"
+      },
+      "description": "Native 16-pin PCIe 5.1 power delivery built for RTX 5070 / 5080 rigs.",
+      "rating": 4.9,
+      "reviewCount": 21
+    },
+    {
+      "id": "prd-case-h6",
+      "slug": "nzxt-h6-flow-rgb",
+      "sku": "NC-CASE-H6FLOW",
+      "name": "NZXT H6 Flow RGB Dual-Chamber",
+      "brand": "NZXT",
+      "category": "cases",
+      "price": 38000,
+      "stock": 7,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Official Warranty",
+      "highlights": [
+        "Panoramic Glass",
+        "3× 120mm RGB Fans",
+        "365mm GPU Support"
+      ],
+      "specs": {
+        "formFactor": "ATX",
+        "maxGpuLengthMm": 365
+      },
+      "description": "Angled front airflow chamber showcases your GPU and motherboard cleanly.",
+      "rating": 4.9,
+      "reviewCount": 27
+    },
+    {
+      "id": "prd-case-lancool",
+      "slug": "lian-li-lancool-207",
+      "sku": "NC-CASE-L207",
+      "name": "Lian Li Lancool 207 Mesh ARGB",
+      "brand": "LIAN LI",
+      "category": "cases",
+      "price": 25500,
+      "stock": 13,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "1 Year Official Warranty",
+      "highlights": [
+        "4× Preinstalled Fans",
+        "Top-Tier Thermals",
+        "375mm GPU Support"
+      ],
+      "specs": {
+        "formFactor": "ATX",
+        "maxGpuLengthMm": 375
+      },
+      "description": "Compact ATX chassis offering flagship GPU cooling out of the box.",
+      "rating": 4.9,
+      "reviewCount": 19
+    },
+    {
+      "id": "prd-cool-ak620",
+      "slug": "nzxt-kraken-240-rgb",
+      "sku": "NC-COOL-K240",
+      "name": "NZXT Kraken 240 RGB Liquid Cooler",
+      "brand": "NZXT",
+      "category": "coolers",
+      "price": 44000,
+      "stock": 8,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "3 Years Official Warranty",
+      "highlights": [
+        "240mm Radiator",
+        "Customizable LCD Cap",
+        "260W TDP Rated"
+      ],
+      "specs": {
+        "coolerTdp": 260
+      },
+      "description": "Display live CPU temps or custom GIFs right on the pump head.",
+      "rating": 4.9,
+      "reviewCount": 14
+    },
+    {
+      "id": "prd-mon-asus27",
+      "slug": "asus-tuf-vg27aq3a-180hz",
+      "sku": "NC-MON-VG27",
+      "name": "ASUS TUF Gaming 27\" 1440p 180Hz IPS",
+      "brand": "ASUS ROG",
+      "category": "monitors",
+      "price": 78500,
+      "compareAt": 85000,
+      "stock": 6,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "2 Years Official Warranty",
+      "highlights": [
+        "2560×1440 QHD",
+        "180Hz Fast IPS",
+        "1ms GTG + FreeSync"
+      ],
+      "specs": {
+        "refreshRate": "180Hz",
+        "panel": "Fast IPS",
+        "resolution": "2560×1440"
+      },
+      "description": "Sharp 2K clarity paired with crisp 180Hz competitive motion.",
+      "rating": 4.9,
+      "reviewCount": 23,
+      "onSale": true
+    },
+    {
+      "id": "prd-peri-kb",
+      "slug": "corsair-k65-plus-wireless",
+      "sku": "NC-PERI-K65",
+      "name": "Corsair K65 Plus Wireless 75% Mechanical",
+      "brand": "CORSAIR",
+      "category": "peripherals",
+      "price": 34000,
+      "stock": 10,
+      "condition": "NEW",
+      "status": "PUBLISHED",
+      "warranty": "1 Year Official Warranty",
+      "highlights": [
+        "Hot-Swappable Linear",
+        "2.4GHz + Bluetooth",
+        "PBT Keycaps"
+      ],
+      "specs": {
+        "capacity": "75% Layout"
+      },
+      "description": "Pre-lubed MLX Red switches with multi-layer sound dampening.",
+      "rating": 4.8,
+      "reviewCount": 12
+    }
+  ],
+  "builds": [
+    {
+      "id": "bld-striker",
+      "slug": "striker-r5",
+      "name": "STRIKER",
+      "tier": "Entry 1080p",
+      "tagline": "Zero-compromise starter rig for Valorant, GTA V, and CS2.",
+      "price": 165000,
+      "compareAt": 180000,
+      "cpu": "AMD Ryzen 5 5600",
+      "gpu": "ZOTAC RTX 3060 12GB",
+      "ram": "16GB DDR4 3200MHz",
+      "storage": "512GB NVMe Gen4",
+      "motherboard": "MSI B550M PRO-VDH WiFi",
+      "psu": "Corsair CX650 80+ Bronze",
+      "pcCase": "Lian Li Lancool 207 Mesh",
+      "cooler": "ARGB Tower Air Cooler",
+      "inStock": true,
+      "featured": true,
+      "warranty": "1 Year Build + Official Part Warranties",
+      "fps": [
+        {
+          "game": "Valorant",
+          "fps1080p": 245,
+          "fps1440p": 190,
+          "fps4k": 120
+        },
+        {
+          "game": "GTA V",
+          "fps1080p": 118,
+          "fps1440p": 86,
+          "fps4k": 52
+        },
+        {
+          "game": "Warzone",
+          "fps1080p": 94,
+          "fps1440p": 68,
+          "fps4k": 40
+        }
+      ]
+    },
+    {
+      "id": "bld-viper",
+      "slug": "viper-i5",
+      "name": "VIPER",
+      "tier": "High 1080p",
+      "tagline": "Next-gen DLSS 4 rig built for competitive 240Hz monitors.",
+      "price": 285000,
+      "cpu": "Intel Core i5-14400F",
+      "gpu": "MSI RTX 5060 8GB",
+      "ram": "32GB DDR5 6000MHz",
+      "storage": "1TB Samsung 990 EVO Plus",
+      "motherboard": "Gigabyte B760M AORUS Elite",
+      "psu": "Corsair CX650 80+ Bronze",
+      "pcCase": "Lian Li Lancool 207 Mesh",
+      "cooler": "Dual-Tower ARGB Cooler",
+      "inStock": true,
+      "featured": true,
+      "warranty": "1 Year Build + Official Part Warranties",
+      "fps": [
+        {
+          "game": "Valorant",
+          "fps1080p": 355,
+          "fps1440p": 280,
+          "fps4k": 175
+        },
+        {
+          "game": "GTA V",
+          "fps1080p": 148,
+          "fps1440p": 115,
+          "fps4k": 72
+        },
+        {
+          "game": "Warzone",
+          "fps1080p": 128,
+          "fps1440p": 96,
+          "fps4k": 58
+        }
+      ]
+    },
+    {
+      "id": "bld-titan",
+      "slug": "titan-r7",
+      "name": "TITAN",
+      "tier": "Ultra 1440p",
+      "tagline": "Ryzen 7800X3D + RTX 5070 beast for ultra 2K gaming & streaming.",
+      "price": 620000,
+      "compareAt": 650000,
+      "cpu": "AMD Ryzen 7 7800X3D",
+      "gpu": "ASUS Dual RTX 5070 12GB",
+      "ram": "32GB DDR5 6000MHz RGB",
+      "storage": "2TB NVMe Gen4",
+      "motherboard": "ASUS TUF B650M-Plus WiFi",
+      "psu": "MSI MAG A850GL 850W Gold",
+      "pcCase": "NZXT H6 Flow RGB",
+      "cooler": "NZXT Kraken 240 RGB AIO",
+      "inStock": true,
+      "featured": true,
+      "warranty": "1 Year Build + Official Part Warranties",
+      "fps": [
+        {
+          "game": "Valorant",
+          "fps1080p": 520,
+          "fps1440p": 440,
+          "fps4k": 260
+        },
+        {
+          "game": "GTA V",
+          "fps1080p": 185,
+          "fps1440p": 160,
+          "fps4k": 108
+        },
+        {
+          "game": "Warzone",
+          "fps1080p": 172,
+          "fps1440p": 145,
+          "fps4k": 94
+        }
+      ]
+    },
+    {
+      "id": "bld-nova",
+      "slug": "nova-i9",
+      "name": "NOVA X",
+      "tier": "Extreme 4K",
+      "tagline": "No-limits flagship workstation and 4K 240Hz battle station.",
+      "price": 1150000,
+      "cpu": "AMD Ryzen 7 7800X3D",
+      "gpu": "Gigabyte RTX 5080 16GB",
+      "ram": "64GB DDR5 6000MHz RGB",
+      "storage": "2TB Samsung 990 PRO",
+      "motherboard": "ASUS TUF B650M-Plus WiFi",
+      "psu": "MSI MAG A850GL 850W Gold",
+      "pcCase": "NZXT H6 Flow RGB",
+      "cooler": "NZXT Kraken 240 RGB AIO",
+      "inStock": true,
+      "featured": true,
+      "warranty": "1 Year Build + Official Part Warranties",
+      "fps": [
+        {
+          "game": "Valorant",
+          "fps1080p": 620,
+          "fps1440p": 540,
+          "fps4k": 340
+        },
+        {
+          "game": "GTA V",
+          "fps1080p": 200,
+          "fps1440p": 185,
+          "fps4k": 138
+        },
+        {
+          "game": "Warzone",
+          "fps1080p": 215,
+          "fps1440p": 182,
+          "fps4k": 124
+        }
+      ]
+    }
+  ],
+  "discounts": [
+    {
+      "id": "dsc-1",
+      "title": "RTX 50-Series Launch Drop",
+      "type": "PERCENT",
+      "value": 6,
+      "scope": "CATEGORY",
+      "target": "graphics-cards",
+      "startsAt": "2026-12-01T00:00:00Z",
+      "endsAt": "2026-12-20T23:59:59Z",
+      "active": true
+    },
+    {
+      "id": "dsc-2",
+      "title": "Corsair DDR5 Flash Deal",
+      "type": "FIXED",
+      "value": 5500,
+      "scope": "PRODUCT",
+      "target": "corsair-vengeance-32",
+      "startsAt": "2026-12-05T00:00:00Z",
+      "endsAt": "2026-12-15T23:59:59Z",
+      "active": true
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn-1",
+      "code": "NAVEED5K",
+      "type": "FIXED",
+      "value": 5000,
+      "minOrder": 100000,
+      "usageLimit": 100,
+      "usedCount": 14,
+      "expiresAt": "2026-12-31",
+      "active": true
+    },
+    {
+      "id": "cpn-2",
+      "code": "KPKPRO5",
+      "type": "PERCENT",
+      "value": 5,
+      "minOrder": 50000,
+      "usageLimit": 50,
+      "usedCount": 8,
+      "expiresAt": "2026-12-31",
+      "active": true
+    }
+  ],
+  "bundles": [
+    {
+      "id": "bnd-1",
+      "slug": "viper-180hz-setup",
+      "title": "VIPER PC + ASUS 27\" 180Hz Monitor",
+      "subtitle": "Complete 1440p battle-ready combo with free Corsair mousepad & HDMI 2.1 cable.",
+      "items": [
+        {
+          "title": "VIPER Prebuilt PC (i5-14400F / RTX 5060)",
+          "slug": "viper-i5"
+        },
+        {
+          "title": "ASUS TUF VG27AQ3A 180Hz 2K IPS",
+          "slug": "asus-tuf-vg27aq3a-180hz"
+        }
+      ],
+      "bundlePrice": 349000,
+      "regularSum": 363500,
+      "active": true
+    },
+    {
+      "id": "bnd-2",
+      "slug": "am5-esports-core",
+      "title": "Ryzen 7800X3D + B650M + 32GB DDR5 Core Kit",
+      "subtitle": "Drop-in AM5 motherboard combo pre-flashed & tested before dispatch.",
+      "items": [
+        {
+          "title": "AMD Ryzen 7 7800X3D",
+          "slug": "ryzen-7-7800x3d"
+        },
+        {
+          "title": "ASUS TUF B650M-Plus WiFi",
+          "slug": "asus-tuf-b650m-plus-wifi"
+        },
+        {
+          "title": "Corsair Vengeance RGB 32GB DDR5",
+          "slug": "corsair-vengeance-32"
+        }
+      ],
+      "bundlePrice": 224000,
+      "regularSum": 234500,
+      "active": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1042",
+      "orderNumber": "NC-1042",
+      "customerName": "Hamza Afridi",
+      "phone": "0315-9921044",
+      "email": "hamza@example.pk",
+      "city": "Peshawar",
+      "address": "House 14, Sector E3, Phase 1, Hayatabad",
+      "paymentMethod": "COD",
+      "codVerified": true,
+      "courier": "Rider Dispatch",
+      "trackingNumber": "PSH-88412",
+      "subtotal": 285000,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 285000,
+      "status": "TESTING",
+      "notes": "Send 24h FurMark + Valorant FPS video on WhatsApp before dispatch.",
+      "items": [
+        {
+          "itemType": "build",
+          "itemSlug": "viper-i5",
+          "title": "VIPER Prebuilt PC",
+          "price": 285000,
+          "qty": 1
+        }
+      ],
+      "createdAt": "2026-12-06T11:20:00Z",
+      "updatedAt": "2026-12-07T01:40:00Z"
+    },
+    {
+      "id": "ord-1041",
+      "orderNumber": "NC-1041",
+      "customerName": "Bilal Khan",
+      "phone": "0300-5518290",
+      "city": "Islamabad",
+      "address": "Street 9, F-10/3",
+      "paymentMethod": "BANK_TRANSFER",
+      "codVerified": true,
+      "courier": "TCS",
+      "trackingNumber": "TCS-77412901",
+      "couponCode": "NAVEED5K",
+      "subtotal": 330000,
+      "deliveryFee": 1500,
+      "discount": 5000,
+      "total": 326500,
+      "status": "SHIPPED",
+      "items": [
+        {
+          "itemType": "product",
+          "itemSlug": "asus-dual-rtx-5070",
+          "title": "ASUS Dual GeForce RTX 5070 OC 12GB",
+          "price": 330000,
+          "qty": 1
+        }
+      ],
+      "createdAt": "2026-12-05T15:10:00Z",
+      "updatedAt": "2026-12-06T17:00:00Z"
+    },
+    {
+      "id": "ord-1040",
+      "orderNumber": "NC-1040",
+      "customerName": "Usman Tariq",
+      "phone": "0322-4190833",
+      "city": "Lahore",
+      "address": "Block C, Johar Town",
+      "paymentMethod": "COD",
+      "codVerified": false,
+      "subtotal": 165000,
+      "deliveryFee": 2500,
+      "discount": 0,
+      "total": 167500,
+      "status": "NEW",
+      "items": [
+        {
+          "itemType": "build",
+          "itemSlug": "striker-r5",
+          "title": "STRIKER Prebuilt PC",
+          "price": 165000,
+          "qty": 1
+        }
+      ],
+      "createdAt": "2026-12-07T02:15:00Z",
+      "updatedAt": "2026-12-07T02:15:00Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cus-1",
+      "name": "Hamza Afridi",
+      "phone": "0315-9921044",
+      "email": "hamza@example.pk",
+      "city": "Peshawar",
+      "ordersCount": 2,
+      "totalSpent": 341000,
+      "lastOrderAt": "2026-12-06"
+    },
+    {
+      "id": "cus-2",
+      "name": "Bilal Khan",
+      "phone": "0300-5518290",
+      "city": "Islamabad",
+      "ordersCount": 1,
+      "totalSpent": 326500,
+      "lastOrderAt": "2026-12-05"
+    },
+    {
+      "id": "cus-3",
+      "name": "Usman Tariq",
+      "phone": "0322-4190833",
+      "city": "Lahore",
+      "ordersCount": 1,
+      "totalSpent": 167500,
+      "lastOrderAt": "2026-12-07"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "target": "viper-i5",
+      "targetName": "VIPER Prebuilt PC",
+      "author": "Zain Shinwari",
+      "city": "Peshawar",
+      "rating": 5,
+      "comment": "Got my stress test video on WhatsApp before delivery. Cable management is super clean and Valorant runs locked 300+ FPS.",
+      "verified": true,
+      "status": "APPROVED",
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "rev-2",
+      "target": "asus-dual-rtx-5070",
+      "targetName": "ASUS Dual RTX 5070",
+      "author": "Saad Malik",
+      "city": "Rawalpindi",
+      "rating": 5,
+      "comment": "Sealed box with local distributor sticker. Arrived via TCS next day with double bubble wrap.",
+      "verified": true,
+      "status": "APPROVED",
+      "createdAt": "2026-12-03"
+    },
+    {
+      "id": "rev-3",
+      "target": "striker-r5",
+      "targetName": "STRIKER Prebuilt PC",
+      "author": "Daniyal Khattak",
+      "city": "Nowshera",
+      "rating": 5,
+      "comment": "Picked up directly from the shop. Best rates in KPK.",
+      "verified": true,
+      "status": "PENDING",
+      "createdAt": "2026-12-06"
+    }
+  ],
+  "cities": [
+    {
+      "id": "cit-1",
+      "city": "Peshawar",
+      "fee": 0,
+      "eta": "Same / Next Day",
+      "codLimit": 500000,
+      "active": true
+    },
+    {
+      "id": "cit-2",
+      "city": "Nowshera",
+      "fee": 0,
+      "eta": "Same / Next Day",
+      "codLimit": 500000,
+      "active": true
+    },
+    {
+      "id": "cit-3",
+      "city": "Islamabad / Rawalpindi",
+      "fee": 1500,
+      "eta": "1–2 Working Days",
+      "codLimit": 500000,
+      "active": true
+    },
+    {
+      "id": "cit-4",
+      "city": "Lahore",
+      "fee": 2500,
+      "eta": "2–3 Working Days",
+      "codLimit": 500000,
+      "active": true
+    },
+    {
+      "id": "cit-5",
+      "city": "Karachi",
+      "fee": 3000,
+      "eta": "3–4 Working Days",
+      "codLimit": 500000,
+      "active": true
+    },
+    {
+      "id": "cit-6",
+      "city": "Other Cities (TCS / Leopards)",
+      "fee": 3000,
+      "eta": "3–6 Working Days",
+      "codLimit": 350000,
+      "active": true
+    }
+  ],
+  "staff": [
+    {
+      "id": "stf-1",
+      "name": "Naveed Ahmad",
+      "email": "owner@naveedcomputers.com",
+      "role": "OWNER",
+      "active": true,
+      "lastLogin": "2026-12-09 01:40"
+    },
+    {
+      "id": "stf-2",
+      "name": "Tariq Manager",
+      "email": "manager@naveedcomputers.com",
+      "role": "MANAGER",
+      "active": true,
+      "lastLogin": "2026-12-09 01:50"
+    },
+    {
+      "id": "stf-3",
+      "name": "Ali Builder",
+      "email": "staff@naveedcomputers.com",
+      "role": "STAFF",
+      "active": true,
+      "lastLogin": "2026-12-06 18:40"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "log-1",
+      "actor": "Naveed Ahmad",
+      "action": "PRICE_UPDATE",
+      "entity": "ASUS Dual RTX 5070",
+      "detail": "Updated price Rs 350,000 → Rs 330,000",
+      "createdAt": "2026-12-06 19:22"
+    },
+    {
+      "id": "log-2",
+      "actor": "Tariq Manager",
+      "action": "ORDER_STATUS",
+      "entity": "NC-1042",
+      "detail": "Moved order from BUILDING → TESTING",
+      "createdAt": "2026-12-07 01:40"
+    },
+    {
+      "id": "log-3",
+      "actor": "Ali Builder",
+      "action": "DISCOUNT_ACTIVE",
+      "entity": "Corsair DDR5 Flash Deal",
+      "detail": "Activated Rs 5,500 off promo",
+      "createdAt": "2026-12-05 14:10"
+    }
+  ],
+  "homepage": {
+    "heroBadge": "Trusted by gamers across Pakistan",
+    "heroTitleLine1": "Build Your",
+    "heroTitleLine2": "Dream PC.",
+    "heroHighlight": "We Power It.",
+    "heroSubtext": "Custom gaming PCs from Rs 50k to 10 Lac — assembled, stress-tested and delivered to your door. Original parts, real warranty, Cash on Delivery all over Pakistan.",
+    "saleTitle": "Hot deals",
+    "saleEndsAt": "2026-12-20T23:59:59Z",
+    "stats": [
+      {
+        "to": 5000,
+        "suffix": "+",
+        "label": "PCs built"
+      },
+      {
+        "to": 19,
+        "suffix": " yrs",
+        "label": "In business"
+      },
+      {
+        "to": 50,
+        "suffix": "+",
+        "label": "Cities delivered"
+      },
+      {
+        "to": 24,
+        "suffix": "h",
+        "label": "Stress test per build"
+      }
+    ],
+    "reels": [
+      {
+        "id": "rl-1",
+        "title": "Rs 50,000 Full Gaming PC Build",
+        "platform": "TikTok",
+        "priceLabel": "Rs 50k Build",
+        "buildSlug": "striker-r5"
+      },
+      {
+        "id": "rl-2",
+        "title": "Rs 400K RTX 5070 Editing & Gaming Rig",
+        "platform": "Instagram",
+        "priceLabel": "Rs 400k Build",
+        "buildSlug": "titan-r7"
+      },
+      {
+        "id": "rl-3",
+        "title": "VIPER 1080p 300+ FPS Handover",
+        "platform": "TikTok",
+        "priceLabel": "Rs 2.85 Lac",
+        "buildSlug": "viper-i5"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Are all products original?",
+        "a": "Yes. Every part is 100% original and comes with the brand or local distributor warranty shown on its page."
+      },
+      {
+        "q": "Do you offer Cash on Delivery?",
+        "a": "Yes, COD is available all over Pakistan up to Rs 500,000. For higher orders we confirm a small advance via bank transfer on WhatsApp."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "Peshawar & Nowshera: same or next day. Islamabad/Rawalpindi: 1–2 days. Lahore/Karachi: 2–4 working days. Rest of Pakistan: 3–6 working days."
+      },
+      {
+        "q": "Do you test custom builds before delivery?",
+        "a": "Every build is assembled, cable-managed and stress-tested for 24h before packing. You receive a live video of your PC running before dispatch."
+      },
+      {
+        "q": "What warranty do I get on a custom PC?",
+        "a": "Each part carries its own official brand/distributor warranty, plus 1-year Naveed Computers workmanship support on the build."
+      }
+    ]
+  },
+  "policies": {
+    "aboutStory": "Serving gamers, creators, and workstations across Khyber Pakhtunkhwa and Pakistan since 2007. Every custom rig is hand-built, thermal-tested, and cable-managed by enthusiasts before it ever leaves our bench.",
+    "shippingSummary": "Shock-proof double-boxed foam packaging with GPU support brackets for full builds. Insured shipping via TCS, Leopards, and M&P.",
+    "warrantySummary": "Official brand/local distributor warranties on new hardware (1–5 years depending on component) plus 7-day check warranty on used/open-box items.",
+    "privacyText": "We collect only the name, phone number, city, and delivery address required to verify and dispatch your order. We never sell or share customer phone numbers.",
+    "termsText": "Prices in PKR are subject to market FX shifts until order confirmation. COD orders require phone/WhatsApp verification prior to build or dispatch.",
+    "branches": [
+      {
+        "name": "Peshawar Main Branch",
+        "city": "Peshawar",
+        "address": "Shop 5, Inside Ganj Gate, Mohalla Hudda, Peshawar",
+        "phone": "+92 321 9091399",
+        "hours": "Mon–Sat · 11:00 AM – 9:00 PM"
+      },
+      {
+        "name": "Nowshera Branch",
+        "city": "Nowshera",
+        "address": "Firdos Plaza, Nowshera Cantonment",
+        "phone": "+92 321 9091399",
+        "hours": "Mon–Sat · 11:00 AM – 9:00 PM"
+      }
+    ]
+  },
+  "settings": {
+    "storeName": "Naveed Computers",
+    "whatsappNumber": "923219091399",
+    "email": "sales@naveedcomputers.com",
+    "freeDeliveryThreshold": 250000,
+    "quoteValidDays": 3,
+    "codEnabled": true,
+    "bankDetails": "Meezan Bank · Naveed Computers · IBAN PK00MEZN0001234567890"
+  }
+}
