@@ -22,18 +22,18 @@
 .s07-cap p { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 40px; line-height: 2.65; color: #f5f6ff; text-align: center; padding: 0 34px; border-right: 5px solid #7c5cff; border-left: 5px solid #22d3ee; }
   </style>
   <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
-    <div id="s07-sh1" class="clip" data-start="0" data-duration="7.5" data-track-index="1" style="position:absolute;inset:0;z-index:1">
-      <div id="s07-sh1-win" class="s07-win">
-        <div class="s07-bar"><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-tab" data-layout-ignore>ویب سائٹ</span></div>
-        <div class="s07-view" data-layout-allow-overflow><div id="s07-sh1-cam" class="s07-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-deals.png" width="1920" height="1080" alt=""></div></div>
-      </div>
+    <div id="s07-sh1-win" class="s07-win" style="opacity:0">
+      <div class="s07-bar"><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-tab" data-layout-ignore>ویب سائٹ</span></div>
+      <div class="s07-view" data-layout-allow-overflow><div id="s07-sh1-cam" class="s07-cam" style="width:1920px;height:1080px">
+        <video id="s07-sh1-vid" class="clip" src="assets/footage/deals.mp4" data-start="0" data-duration="7.5" data-media-start="0" data-track-index="1" muted playsinline width="1920" height="1080" style="display:block;width:1920px;height:1080px"></video>
+      </div></div>
     </div>
     <div id="s07-cap1" class="clip s07-cap" data-start="0.45" data-duration="7.03" data-track-index="2" style="z-index:20"><p id="s07-cap1-t">فلیش سیل · پرومو کوڈ · کومبو بنڈل</p></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s07-sh1-win", { opacity: 0, y: 40, scale: 0.97, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
-    tl.fromTo("#s07-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.798, x: -126, y: 0, duration: 7.5, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s07-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.7, x: 0, y: 0, duration: 7.5, ease: "power1.inOut" }, 0);
     tl.to("#s07-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 7.28);
     tl.fromTo("#s07-cap1-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.45);
     tl.to("#s07-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 7.28);

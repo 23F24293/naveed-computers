@@ -30,11 +30,11 @@
       <div id="s01-urdu" class="s01-urdu">نوید کمپیوٹرز</div>
       <div id="s01-sub" class="s01-sub">Built to Dominate.</div>
     </div>
-    <div id="s01-sh1" class="clip" data-start="3.15" data-duration="7.35" data-track-index="1" style="position:absolute;inset:0;z-index:1">
-      <div id="s01-sh1-win" class="s01-win">
-        <div class="s01-bar"><span class="s01-dot"></span><span class="s01-dot"></span><span class="s01-dot"></span><span class="s01-tab" data-layout-ignore>ویب سائٹ</span></div>
-        <div class="s01-view" data-layout-allow-overflow><div id="s01-sh1-cam" class="s01-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-home-hero.png" width="1920" height="1080" alt=""></div></div>
-      </div>
+    <div id="s01-sh1-win" class="s01-win" style="opacity:0">
+      <div class="s01-bar"><span class="s01-dot"></span><span class="s01-dot"></span><span class="s01-dot"></span><span class="s01-tab" data-layout-ignore>ویب سائٹ</span></div>
+      <div class="s01-view" data-layout-allow-overflow><div id="s01-sh1-cam" class="s01-cam" style="width:1920px;height:1080px">
+        <video id="s01-sh1-vid" class="clip" src="assets/footage/home.mp4" data-start="3.15" data-duration="7.35" data-media-start="0" data-track-index="1" muted playsinline width="1920" height="1080" style="display:block;width:1920px;height:1080px"></video>
+      </div></div>
     </div>
     <div id="s01-cap1" class="clip s01-cap" data-start="4.41" data-duration="6.07" data-track-index="2" style="z-index:20"><p id="s01-cap1-t">ایک ویب سائٹ۔ ایک ایڈمن پورٹل۔ پورا کاروبار آن لائن۔</p></div>
   </div>
@@ -45,8 +45,7 @@
     tl.to("#s01-urdu", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 2.85);
     tl.to("#s01-sub", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 2.89);
     tl.fromTo("#s01-sh1-win", { opacity: 0, y: 40, scale: 0.97, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.15);
-    tl.fromTo("#s01-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.784, x: 0, y: 0, duration: 7.35, ease: "power1.inOut" }, 3.15);
-    tl.to("#s01-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 10.28);
+    tl.fromTo("#s01-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.7, x: 0, y: 0, duration: 7.35, ease: "power1.inOut" }, 3.15);
     tl.fromTo("#s01-cap1-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 4.41);
     tl.to("#s01-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 10.28);
     window.__timelines["s01"] = tl;

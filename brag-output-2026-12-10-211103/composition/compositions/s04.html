@@ -22,32 +22,23 @@
 .s04-cap p { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 40px; line-height: 2.65; color: #f5f6ff; text-align: center; padding: 0 34px; border-right: 5px solid #7c5cff; border-left: 5px solid #22d3ee; }
   </style>
   <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
-    <div id="s04-sh1" class="clip" data-start="0" data-duration="6.75" data-track-index="1" style="position:absolute;inset:0;z-index:1">
-      <div id="s04-sh1-win" class="s04-win">
-        <div class="s04-bar"><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-tab" data-layout-ignore>ویب سائٹ</span></div>
-        <div class="s04-view" data-layout-allow-overflow><div id="s04-sh1-cam" class="s04-cam" style="width:1920px;height:9560px"><img src="assets/shots/web-home-full.png" width="1920" height="9560" alt=""></div></div>
-      </div>
+    <div id="s04-sh1-win" class="s04-win" style="opacity:0">
+      <div class="s04-bar"><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-tab" data-layout-ignore>ویب سائٹ</span></div>
+      <div class="s04-view" data-layout-allow-overflow><div id="s04-sh1-cam" class="s04-cam" style="width:1920px;height:1080px">
+        <video id="s04-sh1-vid" class="clip" src="assets/footage/home.mp4" data-start="0" data-duration="13.5" data-media-start="27.816" data-track-index="1" muted playsinline width="1920" height="1080" style="display:block;width:1920px;height:1080px"></video>
+      </div></div>
     </div>
-    <div id="s04-sh2" class="clip" data-start="6.75" data-duration="6.75" data-track-index="1" style="position:absolute;inset:0;z-index:2">
-      <div id="s04-sh2-win" class="s04-win">
-        <div class="s04-bar"><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-tab" data-layout-ignore>ویب سائٹ</span></div>
-        <div class="s04-view" data-layout-allow-overflow><div id="s04-sh2-cam" class="s04-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-builds.png" width="1920" height="1080" alt=""></div></div>
-      </div>
-    </div>
-    <div id="s04-cap1" class="clip s04-cap" data-start="0.54" data-duration="5.92" data-track-index="2" style="z-index:20"><p id="s04-cap1-t">بجٹ بتائیں، ایف پی ایس دیکھیں</p></div>
-    <div id="s04-cap2" class="clip s04-cap" data-start="7.155" data-duration="6.325" data-track-index="2" style="z-index:20"><p id="s04-cap2-t">تیار گیمنگ پی سی، چوبیس گھنٹے ٹیسٹ شدہ</p></div>
+    <div id="s04-cap1" class="clip s04-cap" data-start="0.54" data-duration="6.055" data-track-index="2" style="z-index:20"><p id="s04-cap1-t">بجٹ بتائیں، ایف پی ایس دیکھیں</p></div>
+    <div id="s04-cap2" class="clip s04-cap" data-start="7.02" data-duration="6.46" data-track-index="2" style="z-index:20"><p id="s04-cap2-t">تیار گیمنگ پی سی، چوبیس گھنٹے ٹیسٹ شدہ</p></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s04-sh1-win", { opacity: 0, y: 40, scale: 0.97, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
-    tl.fromTo("#s04-sh1-cam", { scale: 0.735, x: -33.6, y: -3605.7 }, { scale: 0.735, x: -33.6, y: -3870.3, duration: 6.75, ease: "power1.inOut" }, 0);
-    tl.to("#s04-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 6.53);
-    tl.fromTo("#s04-sh2-win", { opacity: 0, y: 0, scale: 1.02, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 6.75);
-    tl.fromTo("#s04-sh2-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.784, x: -80.6, y: -90.7, duration: 6.75, ease: "power1.inOut" }, 6.75);
-    tl.to("#s04-sh2-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 13.28);
+    tl.fromTo("#s04-sh1-win", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+    tl.fromTo("#s04-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.7, x: 0, y: 0, duration: 13.5, ease: "power1.inOut" }, 0);
+    tl.to("#s04-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 13.28);
     tl.fromTo("#s04-cap1-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.54);
-    tl.to("#s04-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 6.26);
-    tl.fromTo("#s04-cap2-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 7.155);
+    tl.to("#s04-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 6.395);
+    tl.fromTo("#s04-cap2-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 7.02);
     tl.to("#s04-cap2-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 13.28);
     window.__timelines["s04"] = tl;
   </script>

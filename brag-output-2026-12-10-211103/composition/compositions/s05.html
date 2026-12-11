@@ -22,22 +22,19 @@
 .s05-cap p { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 40px; line-height: 2.65; color: #f5f6ff; text-align: center; padding: 0 34px; border-right: 5px solid #7c5cff; border-left: 5px solid #22d3ee; }
   </style>
   <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
-    <div id="s05-sh1" class="clip" data-start="0" data-duration="11.967" data-track-index="1" style="position:absolute;inset:0;z-index:1">
-      <div id="s05-sh1-win" class="s05-win">
-        <div class="s05-bar"><span class="s05-dot"></span><span class="s05-dot"></span><span class="s05-dot"></span><span class="s05-tab" data-layout-ignore>ویب سائٹ</span></div>
-        <div class="s05-view" data-layout-allow-overflow><div id="s05-sh1-cam" class="s05-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-builder.png" width="1920" height="1080" alt=""><div id="s05-sh1-hl1" class="s05-hl" style="left:666px;top:317px;width:579px;height:429px;opacity:0"></div><div id="s05-sh1-hl2" class="s05-hl" style="left:1251px;top:317px;width:338px;height:179px;opacity:0"></div><div id="s05-sh1-hl3" class="s05-hl" style="left:1251px;top:499px;width:338px;height:253px;opacity:0"></div></div></div>
-      </div>
+    <div id="s05-sh1-win" class="s05-win" style="opacity:0">
+      <div class="s05-bar"><span class="s05-dot"></span><span class="s05-dot"></span><span class="s05-dot"></span><span class="s05-tab" data-layout-ignore>ویب سائٹ</span></div>
+      <div class="s05-view" data-layout-allow-overflow><div id="s05-sh1-cam" class="s05-cam" style="width:1920px;height:1080px">
+        <video id="s05-sh1-vid" class="clip" src="assets/footage/builder.mp4" data-start="0" data-duration="11.967" data-media-start="0" data-track-index="1" muted playsinline width="1920" height="1080" style="display:block;width:1920px;height:1080px"></video>
+      </div></div>
     </div>
     <div id="s05-cap1" class="clip s05-cap" data-start="0.598" data-duration="11.349" data-track-index="2" style="z-index:20"><p id="s05-cap1-t">کسٹم پی سی بلڈر: مطابقت خود بخود چیک</p></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s05-sh1-win", { opacity: 0, y: 40, scale: 0.97, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
-    tl.fromTo("#s05-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.854, x: -284.5, y: -66.1, duration: 11.967, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s05-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.742, x: -55.2, y: 0, duration: 11.967, ease: "power1.inOut" }, 0);
     tl.to("#s05-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 11.747);
-    tl.fromTo("#s05-sh1-hl1", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 2.992);
-    tl.fromTo("#s05-sh1-hl2", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 5.984);
-    tl.fromTo("#s05-sh1-hl3", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 8.616);
     tl.fromTo("#s05-cap1-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.598);
     tl.to("#s05-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 11.747);
     window.__timelines["s05"] = tl;

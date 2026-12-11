@@ -1,0 +1,31 @@
+{
+    "home":  {
+                 "s01":  0,
+                 "s02":  7.367,
+                 "s03":  17.067,
+                 "s04":  27.8
+             },
+    "builder":  {
+
+                },
+    "checkout":  {
+                     "cart":  4.6,
+                     "checkout":  6.5
+                 },
+    "deals":  {
+
+              },
+    "dash":  {
+
+             },
+    "orders":  {
+                   "detail":  4.1
+               },
+    "tour":  {
+                 "/products":  2.5,
+                 "/discounts":  4.3,
+                 "/coupons":  6.233,
+                 "/bundles":  8.3,
+                 "/delivery":  10.4
+             }
+}

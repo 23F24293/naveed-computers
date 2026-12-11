@@ -22,21 +22,18 @@
 .s02-cap p { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 40px; line-height: 2.65; color: #f5f6ff; text-align: center; padding: 0 34px; border-right: 5px solid #7c5cff; border-left: 5px solid #22d3ee; }
   </style>
   <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
-    <div id="s02-sh1" class="clip" data-start="0" data-duration="9.733" data-track-index="1" style="position:absolute;inset:0;z-index:1">
-      <div id="s02-sh1-win" class="s02-win">
-        <div class="s02-bar"><span class="s02-dot"></span><span class="s02-dot"></span><span class="s02-dot"></span><span class="s02-tab" data-layout-ignore>ویب سائٹ</span></div>
-        <div class="s02-view" data-layout-allow-overflow><div id="s02-sh1-cam" class="s02-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-home-hero.png" width="1920" height="1080" alt=""><div id="s02-sh1-hl1" class="s02-hl" style="left:328px;top:358px;width:412px;height:82px;opacity:0"></div><div id="s02-sh1-hl2" class="s02-hl" style="left:322px;top:452px;width:586px;height:52px;opacity:0"></div></div></div>
-      </div>
+    <div id="s02-sh1-win" class="s02-win" style="opacity:0">
+      <div class="s02-bar"><span class="s02-dot"></span><span class="s02-dot"></span><span class="s02-dot"></span><span class="s02-tab" data-layout-ignore>ویب سائٹ</span></div>
+      <div class="s02-view" data-layout-allow-overflow><div id="s02-sh1-cam" class="s02-cam" style="width:1920px;height:1080px">
+        <video id="s02-sh1-vid" class="clip" src="assets/footage/home.mp4" data-start="0" data-duration="9.733" data-media-start="7.35" data-track-index="1" muted playsinline width="1920" height="1080" style="display:block;width:1920px;height:1080px"></video>
+      </div></div>
     </div>
     <div id="s02-cap1" class="clip s02-cap" data-start="0.487" data-duration="9.226" data-track-index="2" style="z-index:20"><p id="s02-cap1-t">کیش آن ڈلیوری · سو فیصد اوریجنل · وارنٹی · پورا پاکستان</p></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s02-sh1-win", { opacity: 0, y: 40, scale: 0.97, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
-    tl.fromTo("#s02-sh1-cam", { scale: 0.945, x: 0, y: 0 }, { scale: 1.12, x: -44.8, y: -126, duration: 9.733, ease: "power1.inOut" }, 0);
-    tl.to("#s02-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 9.513);
-    tl.fromTo("#s02-sh1-hl1", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 1.168);
-    tl.fromTo("#s02-sh1-hl2", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 3.115);
+    tl.fromTo("#s02-sh1-win", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+    tl.fromTo("#s02-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.7, x: 0, y: 0, duration: 9.733, ease: "power1.inOut" }, 0);
     tl.fromTo("#s02-cap1-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.487);
     tl.to("#s02-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 9.513);
     window.__timelines["s02"] = tl;
