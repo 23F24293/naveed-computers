@@ -1,69 +1,106 @@
 @import "tailwindcss";
 
+/*
+ * Admin theme: same palette, fonts and square corners as the storefront (apps/web),
+ * but deliberately plain: no glows, gradients-in-motion or animated backgrounds.
+ * `lime` is the accent token name used across both apps (it is purple here).
+ */
 @theme {
-  --color-bg: #09090d;
-  --color-surface: #111118;
-  --color-raised: #191924;
-  --color-line: #272736;
-  --color-lime: #ff2e54;
-  --color-cyan: #a855f7;
-  --color-fg: #fafafa;
-  --color-muted: #9ca3af;
+  --color-bg: #07070f;
+  --color-surface: #0e0f1c;
+  --color-raised: #161829;
+  --color-line: #24263d;
+  --color-lime: #7c5cff;
+  --color-cyan: #22d3ee;
+  --color-fg: #f5f6ff;
+  --color-muted: #9aa0bd;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
 
-  --font-display: var(--font-oxanium), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-space), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
-  --btn-lime: #ff2e54;
+  --accent-ink: #8b6dff;
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
-  --color-bg: #f8f8fb;
+  --color-bg: #f6f7fc;
   --color-surface: #ffffff;
-  --color-raised: #f0f0f6;
-  --color-line: #e0e0ec;
-  --color-lime: #e11d48;
-  --color-cyan: #7c3aed;
-  --color-fg: #111118;
-  --color-muted: #5a5a6e;
-  --btn-lime: #e11d48;
+  --color-raised: #eef0fa;
+  --color-line: #dfe2f2;
+  --color-lime: #5b3fe0;
+  --color-cyan: #0891b2;
+  --color-fg: #0e1022;
+  --color-muted: #555a78;
+  --color-ok: #059669;
+  --color-warn: #b45309;
+  --color-danger: #dc2626;
+  --accent-ink: #5b3fe0;
   color-scheme: light;
 }
-
-.bg-lime.text-black { color: #ffffff; }
-html[data-theme="light"] .text-lime { color: #e11d48; }
-html[data-theme="light"] .hover\:text-lime:hover { color: #e11d48; }
-html[data-theme="light"] .border-lime { border-color: #e11d48; }
-html[data-theme="light"] .hover\:border-lime:hover { border-color: #e11d48; }
 
 body {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 200ms ease, color 200ms ease;
 }
 
+/* Square corners everywhere, like the storefront. */
+.rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-full,
+.panel, .btn-lime, .btn-ghost, input, select, textarea {
+  border-radius: 0;
+}
+/* ...except genuinely round things: status dots, avatars, badges with counts. */
+.round { border-radius: 9999px !important; }
+
+/* Primary button: the storefront's purple→blue, flat. */
 .btn-lime {
-  background: linear-gradient(135deg, #ff2e54 0%, #e11d48 100%);
+  background: linear-gradient(110deg, #7c5cff, #5b8cff);
   color: #ffffff;
-  transition: box-shadow 200ms ease, transform 150ms ease;
+  font-weight: 700;
+  transition: filter 150ms ease, transform 100ms ease;
 }
-.btn-lime:hover {
-  box-shadow: 0 0 24px rgb(255 46 84 / 0.45);
+.btn-lime:hover { filter: brightness(1.1); }
+.btn-lime:active { transform: translateY(1px); }
+.btn-lime:disabled { filter: grayscale(0.4); }
+
+/* Secondary button. */
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  font-weight: 600;
+  transition: border-color 150ms ease, color 150ms ease;
 }
-.btn-lime:active {
-  transform: scale(0.98);
-}
+.btn-ghost:hover { border-color: var(--color-lime); color: var(--color-lime); }
 
 .panel {
-  border-radius: 20px;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
 }
-html[data-theme="light"] .panel {
-  box-shadow: 0 6px 24px rgb(17 17 24 / 0.05);
+
+/* Form fields share one look. */
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease;
 }
+.field:focus { border-color: var(--color-lime); }
+
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.field:focus-visible { outline: none; }
+
+/* Thin themed scrollbars. */
+* { scrollbar-width: thin; scrollbar-color: rgb(124 92 255 / 0.35) transparent; }

@@ -1,0 +1,66 @@
+<template>
+  <style>
+
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("assets/fonts/NotoNastaliqUrdu.ttf") format("truetype"); font-weight: 400 700; }
+@font-face { font-family: "Unbounded"; src: url("assets/fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; }
+#root { position: absolute; inset: 0; }
+
+#s06-stage { position: absolute; inset: 0; }
+.s06-win { position: absolute; left: 288px; top: 58px; width: 1344px; height: 790px; border-radius: 18px; overflow: hidden;
+  background: #0e0f1c; border: 1px solid #2c2f52; box-shadow: 0 0 0 1px rgba(124,92,255,0.25), 0 30px 90px rgba(0,0,0,0.6), 0 0 120px rgba(124,92,255,0.22); }
+.s06-bar { position: absolute; left: 0; top: 0; right: 0; height: 34px; background: #121427; border-bottom: 1px solid #24263d; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+.s06-dot { width: 11px; height: 11px; border-radius: 50%; background: #2c2f52; }
+.s06-dot:first-child { background: #7c5cff; } .s06-dot:nth-child(2) { background: #5b8cff; } .s06-dot:nth-child(3) { background: #22d3ee; }
+.s06-tab { margin-left: auto; margin-right: auto; font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 14px; line-height: 2.4; height: 30px; overflow: visible; color: #9aa0bd; padding: 0 18px; border-radius: 999px; background: #0b0c18; border: 1px solid #24263d; display: flex; align-items: center; }
+.s06-view { position: absolute; left: 0; top: 34px; width: 1344px; height: 756px; overflow: hidden; }
+.s06-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.s06-cam img { display: block; }
+.s06-hl { position: absolute; border: 4px solid #22d3ee; border-radius: 12px; box-shadow: 0 0 24px rgba(34,211,238,0.55), inset 0 0 18px rgba(34,211,238,0.18); }
+.s06-cursor { position: absolute; width: 46px; height: 46px; }
+.s06-cap { position: absolute; left: 160px; right: 160px; top: 860px; display: flex; justify-content: center; }
+.s06-cap p { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 40px; line-height: 2.65; color: #f5f6ff; text-align: center; padding: 0 34px; border-right: 5px solid #7c5cff; border-left: 5px solid #22d3ee; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div id="s06-sh1" class="clip" data-start="0" data-duration="4.579" data-track-index="1" style="position:absolute;inset:0;z-index:1">
+      <div id="s06-sh1-win" class="s06-win">
+        <div class="s06-bar"><span class="s06-dot"></span><span class="s06-dot"></span><span class="s06-dot"></span><span class="s06-tab" data-layout-ignore>ویب سائٹ</span></div>
+        <div class="s06-view" data-layout-allow-overflow><div id="s06-sh1-cam" class="s06-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-product.png" width="1920" height="1080" alt=""></div></div>
+      </div>
+    </div>
+    <div id="s06-sh2" class="clip" data-start="4.579" data-duration="2.693" data-track-index="1" style="position:absolute;inset:0;z-index:2">
+      <div id="s06-sh2-win" class="s06-win">
+        <div class="s06-bar"><span class="s06-dot"></span><span class="s06-dot"></span><span class="s06-dot"></span><span class="s06-tab" data-layout-ignore>ویب سائٹ</span></div>
+        <div class="s06-view" data-layout-allow-overflow><div id="s06-sh2-cam" class="s06-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-cart-drawer.png" width="1920" height="1080" alt=""></div></div>
+      </div>
+    </div>
+    <div id="s06-sh3" class="clip" data-start="7.272" data-duration="6.195" data-track-index="1" style="position:absolute;inset:0;z-index:3">
+      <div id="s06-sh3-win" class="s06-win">
+        <div class="s06-bar"><span class="s06-dot"></span><span class="s06-dot"></span><span class="s06-dot"></span><span class="s06-tab" data-layout-ignore>ویب سائٹ</span></div>
+        <div class="s06-view" data-layout-allow-overflow><div id="s06-sh3-cam" class="s06-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-checkout.png" width="1920" height="1080" alt=""><div id="s06-sh3-hl1" class="s06-hl" style="left:356px;top:915px;width:662px;height:115px;opacity:0"></div><div id="s06-sh3-cur" class="s06-cursor" style="left:0;top:0;opacity:0"><svg viewBox="0 0 24 24" width="46" height="46"><path d="M4 2 L4 19 L8.6 14.8 L11.6 21.5 L14.4 20.3 L11.4 13.7 L17.6 13.4 Z" fill="#f5f6ff" stroke="#07070f" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div></div>
+      </div>
+    </div>
+    <div id="s06-cap1" class="clip s06-cap" data-start="0.539" data-duration="6.444" data-track-index="2" style="z-index:20"><p id="s06-cap1-t">پراڈکٹ سے کارٹ تک، ایک کلک</p></div>
+    <div id="s06-cap2" class="clip s06-cap" data-start="7.676" data-duration="5.771" data-track-index="2" style="z-index:20"><p id="s06-cap2-t">کیش آن ڈلیوری · بینک ٹرانسفر · جاز کیش</p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s06-sh1-win", { opacity: 0, y: 40, scale: 0.97, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#s06-sh1-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.784, x: 0, y: -29.7, duration: 4.579, ease: "power1.inOut" }, 0);
+    tl.to("#s06-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.359);
+    tl.fromTo("#s06-sh2-win", { opacity: 0, y: 0, scale: 1.02, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 4.579);
+    tl.fromTo("#s06-sh2-cam", { scale: 0.735, x: -67.2, y: 0 }, { scale: 0.805, x: -201.6, y: 0, duration: 2.693, ease: "power1.inOut" }, 4.579);
+    tl.to("#s06-sh2-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 7.052);
+    tl.fromTo("#s06-sh3-win", { opacity: 0, y: 0, scale: 1.02, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 7.272);
+    tl.fromTo("#s06-sh3-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.896, x: -9, y: -211.7, duration: 6.195, ease: "power1.inOut" }, 7.272);
+    tl.to("#s06-sh3-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 13.247);
+    tl.fromTo("#s06-sh3-hl1", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 8.888);
+    tl.fromTo("#s06-sh3-cur", { opacity: 0, x: 1300, y: 700, scale: 1 }, { opacity: 1, x: 470, y: 975, duration: 0.95, ease: "power2.inOut" }, 7.4);
+    tl.to("#s06-sh3-cur", { scale: 0.82, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, 8.35);
+    tl.fromTo("#s06-cap1-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.539);
+    tl.to("#s06-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 6.783);
+    tl.fromTo("#s06-cap2-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 7.676);
+    tl.to("#s06-cap2-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 13.247);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

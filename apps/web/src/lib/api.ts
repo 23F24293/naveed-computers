@@ -11,7 +11,7 @@ export async function fetchStorefront(): Promise<Omit<StoreDatabase, "staff" | "
     return {
       categories: initialSeed.categories,
       brands: initialSeed.brands,
-      products: initialSeed.products,
+      products: initialSeed.products.filter((p) => p.status !== "DRAFT"),
       builds: initialSeed.builds,
       discounts: initialSeed.discounts,
       coupons: initialSeed.coupons,

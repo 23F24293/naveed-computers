@@ -1,0 +1,325 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 52px 84px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      font-family: var(--font-body, "Inter", sans-serif);
+      color: #f5f6ff;
+    }
+    .sidebar {
+      border: 1px solid #24263d;
+      background: #0e0f1c;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .admin-brand {
+      border-bottom: 1px solid #24263d;
+      padding-bottom: 18px;
+    }
+    .admin-logo {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .admin-sub {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 14px;
+      color: #22d3ee;
+      margin-top: 4px;
+      letter-spacing: 0.16em;
+    }
+    .nav-group {
+      margin-top: 16px;
+    }
+    .nav-label {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 14px;
+      color: #9aa0bd;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+    .nav-item {
+      padding: 9px 12px;
+      font-size: 18px;
+      color: #c7cce6;
+      border-left: 2px solid transparent;
+    }
+    .nav-active {
+      background: #161829;
+      color: #f5f6ff;
+      font-weight: 700;
+      border-left-color: #7c5cff;
+    }
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid #24263d;
+      padding-bottom: 18px;
+    }
+    .kicker {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 17px;
+      letter-spacing: 0.2em;
+      color: #22d3ee;
+      text-transform: uppercase;
+    }
+    .title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 46px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .add-prod-btn {
+      background: #5b3fe0;
+      color: #ffffff;
+      padding: 14px 26px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .kpi-card {
+      border: 1px solid #24263d;
+      background: #0e0f1c;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kpi-label {
+      font-size: 18px;
+      color: #9aa0bd;
+    }
+    .kpi-val {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 32px;
+      font-weight: 800;
+      color: #f5f6ff;
+    }
+    .kpi-note {
+      font-size: 16px;
+      color: #9aa0bd;
+    }
+    .split-panels {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      flex: 1;
+    }
+    .panel {
+      border: 1px solid #24263d;
+      background: #0e0f1c;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #24263d;
+      padding: 16px 22px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-bottom: 1px solid #24263d;
+      font-size: 18px;
+    }
+    .ord-num {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-weight: 700;
+      color: #b4a2ff;
+    }
+    .status-tag {
+      border: 1px solid #24263d;
+      padding: 5px 12px;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .stock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid #24263d;
+      font-size: 18px;
+    }
+    .stock-warn {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 15px;
+      color: #fbbf24;
+      border: 1px solid #fbbf24;
+      padding: 4px 10px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-06" data-width="1920" data-height="1080">
+    <aside id="s6-sidebar" class="sidebar">
+      <div>
+        <div class="admin-brand">
+          <div class="admin-logo">NAVEED<span style="color:#22d3ee">.</span></div>
+          <div class="admin-sub">ADMIN PORTAL · APPS/ADMIN</div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Main</div>
+          <div class="nav-item nav-active">Dashboard</div>
+          <div class="nav-item">Orders</div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Products</div>
+          <div class="nav-item">All products</div>
+          <div class="nav-item">Stock alerts</div>
+          <div class="nav-item">Categories &amp; brands</div>
+          <div class="nav-item">Prebuilt PCs</div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Marketing</div>
+          <div class="nav-item">Sales &amp; discounts</div>
+          <div class="nav-item">Coupons &amp; Bundles</div>
+          <div class="nav-item">Homepage CMS</div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Store</div>
+          <div class="nav-item">Customers &amp; Reviews</div>
+          <div class="nav-item">Delivery cities</div>
+          <div class="nav-item">Staff &amp; Settings</div>
+        </div>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:15px;color:#34d399;border-top:1px solid #24263d;padding-top:12px">
+        API: /admin/dashboard · LIVE
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="dash-head">
+        <div>
+          <p class="kicker">05 · OPERATIONS ADMIN COMMAND CENTER</p>
+          <h2 class="title">Dashboard · Today at a glance</h2>
+        </div>
+        <div class="add-prod-btn">+ Add product</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div id="kpi-1" class="kpi-card">
+          <span class="kpi-label">Revenue</span>
+          <span class="kpi-val" style="color:#34d399">Rs 2,485,000</span>
+          <span class="kpi-note">All orders except returns</span>
+        </div>
+        <div id="kpi-2" class="kpi-card">
+          <span class="kpi-label">Orders</span>
+          <span class="kpi-val">18</span>
+          <span class="kpi-note">4 COD to confirm</span>
+        </div>
+        <div id="kpi-3" class="kpi-card">
+          <span class="kpi-label">Products live</span>
+          <span class="kpi-val" style="color:#22d3ee">142</span>
+          <span class="kpi-note">3 reviews to approve</span>
+        </div>
+        <div id="kpi-4" class="kpi-card" style="border-color:#fbbf24">
+          <span class="kpi-label">Stock alerts</span>
+          <span class="kpi-val" style="color:#fbbf24">5</span>
+          <span class="kpi-note" style="color:#fbbf24">2 sold out · 3 low</span>
+        </div>
+      </div>
+
+      <div class="split-panels">
+        <div class="panel">
+          <div class="panel-head">
+            <span>Recent orders (Stand-in Demo Data)</span>
+            <span style="font-size:16px;color:#22d3ee;font-family:var(--font-mono)">All orders &rarr;</span>
+          </div>
+          <div id="ro-1" class="order-row">
+            <div><span class="ord-num">NC-2048</span> &nbsp; Zain Raza · Islamabad</div>
+            <span class="status-tag" style="color:#22d3ee;border-color:#22d3ee">CONFIRMED</span>
+            <span style="font-family:var(--font-mono);font-weight:700">Rs 280,000</span>
+          </div>
+          <div id="ro-2" class="order-row">
+            <div><span class="ord-num">NC-2047</span> &nbsp; Sara Khan · Lahore</div>
+            <span class="status-tag" style="color:#fbbf24;border-color:#fbbf24">BUILDING</span>
+            <span style="font-family:var(--font-mono);font-weight:700">Rs 620,000</span>
+          </div>
+          <div id="ro-3" class="order-row">
+            <div><span class="ord-num">NC-2046</span> &nbsp; Bilal Ahmed · Karachi</div>
+            <span class="status-tag" style="color:#fbbf24;border-color:#fbbf24">TESTING</span>
+            <span style="font-family:var(--font-mono);font-weight:700">Rs 165,000</span>
+          </div>
+          <div id="ro-4" class="order-row" style="border-bottom:none">
+            <div><span class="ord-num">NC-2045</span> &nbsp; Ayesha Malik · Peshawar</div>
+            <span class="status-tag" style="color:#34d399;border-color:#34d399">DELIVERED</span>
+            <span style="font-family:var(--font-mono);font-weight:700">Rs 245,000</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span>Needs restocking</span>
+            <span style="font-size:16px;color:#fbbf24;font-family:var(--font-mono)">Stock alerts &rarr;</span>
+          </div>
+          <div id="sr-1" class="stock-row">
+            <span>ASUS TUF RTX 5060 Ti 16GB</span>
+            <span class="stock-warn">LOW · 2</span>
+          </div>
+          <div id="sr-2" class="stock-row">
+            <span>AMD Ryzen 5 5600X Tray</span>
+            <span class="stock-warn" style="color:#f87171;border-color:#f87171">SOLD OUT</span>
+          </div>
+          <div id="sr-3" class="stock-row">
+            <span>ADATA 16GB DDR5 5600MHz</span>
+            <span class="stock-warn">LOW · 3</span>
+          </div>
+          <div id="sr-4" class="stock-row" style="border-bottom:none">
+            <span>AA Tiger 27&Prime; 2K 165Hz</span>
+            <span class="stock-warn">LOW · 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    // beat-locked: 61.10s strong cue (~1.10s local)
+    tl.fromTo("#s6-sidebar", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 0.25);
+
+    ["#kpi-1", "#kpi-2", "#kpi-3", "#kpi-4"].forEach((sel, idx) => {
+      tl.fromTo(sel, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.05 + idx * 0.65);
+    });
+
+    ["#ro-1", "#ro-2", "#ro-3", "#ro-4"].forEach((sel, idx) => {
+      tl.fromTo(sel, { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.0 + idx * 0.75);
+    });
+
+    ["#sr-1", "#sr-2", "#sr-3", "#sr-4"].forEach((sel, idx) => {
+      tl.fromTo(sel, { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 7.0 + idx * 0.75);
+    });
+
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 11.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-06"] = tl;
+    tl.seek(0);
+  </script>
+</template>

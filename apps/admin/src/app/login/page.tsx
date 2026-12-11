@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="grid min-h-screen place-items-center bg-bg px-4">
-      <div className="panel w-full max-w-md p-8 shadow-[0_0_50px_rgb(255_46_84/0.14)]">
+      <div className="panel w-full max-w-md p-8">
         <div className="flex items-center gap-2.5">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-lime text-black">
             <Cpu size={20} strokeWidth={2.5} />

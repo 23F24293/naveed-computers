@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import type { Review } from "@naveed/shared";
 import AdminShell from "@/components/AdminShell";
 import { adminFetch, initialSeed } from "@/lib/adminApi";
+import { useToast } from "@/components/ui";
 
 export default function ReviewsPage() {
+  const toast = useToast();
   const [reviews, setReviews] = useState<Review[]>(initialSeed.reviews);
 
   useEffect(() => {
@@ -13,11 +15,14 @@ export default function ReviewsPage() {
   }, []);
 
   const moderate = async (id: string, status: Review["status"]) => {
+    const before = reviews;
     setReviews((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
     try {
       await adminFetch(`/admin/reviews/${id}`, { method: "PUT", body: JSON.stringify({ status }) });
-    } catch {
-      // local fallback
+      toast(status === "APPROVED" ? "Review approved and shown in the store." : `Review marked ${status.toLowerCase()}.`);
+    } catch (err) {
+      setReviews(before);
+      toast(`Couldn't update the review: ${err instanceof Error ? err.message : "API unavailable"}`, "error");
     }
   };
 

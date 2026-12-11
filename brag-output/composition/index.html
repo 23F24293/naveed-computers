@@ -1,0 +1,295 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#07070f"},
+    {"id":"color-surface","type":"color","label":"Surface","default":"#0e0f1c"},
+    {"id":"color-ink","type":"color","label":"Primary Text","default":"#f5f6ff"},
+    {"id":"color-accent","type":"color","label":"Primary Accent","default":"#7c5cff"},
+    {"id":"color-cyan","type":"color","label":"Cyan Accent","default":"#22d3ee"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Outfit"},
+    {"id":"font-body","type":"string","label":"Body Font","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Naveed Computers — Client Pitch</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #07070f;
+        --color-surface: #0e0f1c;
+        --color-raised: #161829;
+        --color-line: #24263d;
+        --color-ink: #f5f6ff;
+        --color-muted: #9aa0bd;
+        --color-accent: #7c5cff;
+        --color-accent-ink: #b4a2ff;
+        --color-accent-fill: #5b3fe0;
+        --color-cyan: #22d3ee;
+        --color-ok: #34d399;
+        --color-warn: #fbbf24;
+        --font-display: "Outfit", sans-serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      /* Persistent dark PCB grid & subtle audio-reactive ambient glow */
+      #stage-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(62% 62% at 50% 44%, #111330 0%, #07070f 74%);
+      }
+      #pcb-grid {
+        position: absolute;
+        inset: 0;
+        opacity: 0.45;
+        background-image:
+          linear-gradient(to right, rgba(124, 92, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(124, 92, 255, 0.08) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      #ambient-halo {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 1200px;
+        height: 700px;
+        margin-left: -600px;
+        margin-top: -350px;
+        background: radial-gradient(ellipse at center, rgba(124, 92, 255, 0.22) 0%, rgba(34, 211, 238, 0.08) 45%, transparent 72%);
+        opacity: 0.55;
+      }
+      .scene-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="120"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="stage-backdrop" data-layout-ignore>
+        <div id="pcb-grid"></div>
+        <div id="ambient-halo"></div>
+      </div>
+
+      <!-- Scene 1: Hook & Brand Reveal (0 - 10s) -->
+      <div
+        id="scene-01"
+        class="clip scene-layer"
+        data-composition-id="scene-01"
+        data-composition-src="compositions/scene-01.html"
+        data-start="0"
+        data-duration="10"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 2: Storefront Motherboard Map & Catalog (10 - 22s) -->
+      <div
+        id="scene-02"
+        class="clip scene-layer"
+        data-composition-id="scene-02"
+        data-composition-src="compositions/scene-02.html"
+        data-start="10"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 3: PKR Budget-to-FPS Slider & Prebuilt Rigs (22 - 34s) -->
+      <div
+        id="scene-03"
+        class="clip scene-layer"
+        data-composition-id="scene-03"
+        data-composition-src="compositions/scene-03.html"
+        data-start="22"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 4: 9-Slot PC Builder & Compatibility Engine (34 - 48s) -->
+      <div
+        id="scene-04"
+        class="clip scene-layer"
+        data-composition-id="scene-04"
+        data-composition-src="compositions/scene-04.html"
+        data-start="34"
+        data-duration="14"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 5: Checkout & 6-Step Live Dispatch Pipeline (48 - 60s) -->
+      <div
+        id="scene-05"
+        class="clip scene-layer"
+        data-composition-id="scene-05"
+        data-composition-src="compositions/scene-05.html"
+        data-start="48"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 6: Admin Portal Command Center (60 - 72s) -->
+      <div
+        id="scene-06"
+        class="clip scene-layer"
+        data-composition-id="scene-06"
+        data-composition-src="compositions/scene-06.html"
+        data-start="60"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 7: Admin Order Fulfillment & WhatsApp (72 - 84s) -->
+      <div
+        id="scene-07"
+        class="clip scene-layer"
+        data-composition-id="scene-07"
+        data-composition-src="compositions/scene-07.html"
+        data-start="72"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 8: Inventory Restock & Moderation (84 - 95s) -->
+      <div
+        id="scene-08"
+        class="clip scene-layer"
+        data-composition-id="scene-08"
+        data-composition-src="compositions/scene-08.html"
+        data-start="84"
+        data-duration="11"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 9: Growth Engine, Delivery Matrix & Staff (95 - 109s) -->
+      <div
+        id="scene-09"
+        class="clip scene-layer"
+        data-composition-id="scene-09"
+        data-composition-src="compositions/scene-09.html"
+        data-start="95"
+        data-duration="14"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 10: Architecture & Pitch Closer (109 - 120s) -->
+      <div
+        id="scene-10"
+        class="clip scene-layer"
+        data-composition-id="scene-10"
+        data-composition-src="compositions/scene-10.html"
+        data-start="109"
+        data-duration="11"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Music Bed (track 10): 117.36s fading out gracefully into the 120s hold -->
+      <audio
+        id="bg-music"
+        data-start="0"
+        data-duration="117.36"
+        data-track-index="10"
+        data-volume="0.28"
+        data-fade-in="0.8"
+        data-fade-out="3.8"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Restrained, Low-HF-Risk UI & Reveal SFX (track 11, strictly non-overlapping) -->
+      <audio id="sfx-hook" data-start="0.15" data-duration="0.4" data-track-index="11" data-volume="0.50" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-trust" data-start="8.70" data-duration="0.4" data-track-index="11" data-volume="0.42" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <audio id="sfx-pcb" data-start="10.20" data-duration="0.4" data-track-index="11" data-volume="0.45" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-slider" data-start="22.85" data-duration="0.4" data-track-index="11" data-volume="0.50" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-tier1" data-start="26.40" data-duration="0.3" data-track-index="11" data-volume="0.45" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-tier2" data-start="29.80" data-duration="0.3" data-track-index="11" data-volume="0.45" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-builder" data-start="34.20" data-duration="0.4" data-track-index="11" data-volume="0.45" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <audio id="sfx-compat" data-start="44.20" data-duration="0.8" data-track-index="11" data-volume="0.48" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+      <audio id="sfx-cod" data-start="50.50" data-duration="0.3" data-track-index="11" data-volume="0.48" src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-admin" data-start="61.00" data-duration="0.5" data-track-index="11" data-volume="0.52" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-verify" data-start="75.50" data-duration="0.3" data-track-index="11" data-volume="0.48" src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-ship" data-start="79.50" data-duration="0.3" data-track-index="11" data-volume="0.45" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-restock" data-start="89.40" data-duration="0.4" data-track-index="11" data-volume="0.48" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <audio id="sfx-ops" data-start="96.45" data-duration="0.4" data-track-index="11" data-volume="0.48" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-arch" data-start="109.20" data-duration="0.4" data-track-index="11" data-volume="0.45" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <audio id="sfx-closer" data-start="114.80" data-duration="1.2" data-track-index="11" data-volume="0.55" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Subtle audio-reactive glow breathing synced to strong beat timestamps of vol-12 (109.96 BPM)
+      const haloHits = [8.74, 17.47, 22.93, 35.47, 44.74, 51.29, 61.10, 72.02, 80.75, 91.65, 98.20, 109.20, 114.80];
+      haloHits.forEach((t) => {
+        tl.fromTo("#ambient-halo", { opacity: 0.45, scale: 1.0 }, { opacity: 0.85, scale: 1.08, duration: 0.35, ease: "power2.out" }, t);
+        tl.fromTo("#ambient-halo", { opacity: 0.85, scale: 1.08 }, { opacity: 0.45, scale: 1.0, duration: 1.2, ease: "power2.inOut" }, t + 0.35);
+      });
+      tl.fromTo("#ambient-halo", { opacity: 0.55 }, { opacity: 0.35, duration: 2.5, ease: "power2.inOut" }, 117.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

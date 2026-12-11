@@ -1,0 +1,305 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 58px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-body, "Inter", sans-serif);
+      color: #f5f6ff;
+    }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .kicker {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 18px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #22d3ee;
+    }
+    .title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 50px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .engine-tag {
+      border: 1px solid #24263d;
+      background: #0e0f1c;
+      padding: 12px 22px;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 18px;
+      color: #b4a2ff;
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .slots-panel {
+      border: 1px solid #24263d;
+      background: #0e0f1c;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .b-slot {
+      border: 1px solid #24263d;
+      background: #161829;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .b-slot-full {
+      grid-column: span 2;
+    }
+    .b-key {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 14px;
+      color: #9aa0bd;
+      text-transform: uppercase;
+    }
+    .b-val {
+      font-size: 21px;
+      font-weight: 700;
+      color: #f5f6ff;
+    }
+    .b-price {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 16px;
+      color: #22d3ee;
+    }
+    .compat-panel {
+      border: 1px solid #24263d;
+      background: #0e0f1c;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .compat-status {
+      border: 1px solid #34d399;
+      background: #07070f;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .compat-badge {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 28px;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .compat-sub {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 17px;
+      color: #9aa0bd;
+    }
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .check-row {
+      border: 1px solid #24263d;
+      background: #161829;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 21px;
+    }
+    .check-ok {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 18px;
+      font-weight: 700;
+      color: #34d399;
+    }
+    .psu-box {
+      border: 1px solid #24263d;
+      background: #07070f;
+      padding: 22px 24px;
+    }
+    .psu-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .psu-track {
+      height: 22px;
+      background: #161829;
+      border: 1px solid #24263d;
+    }
+    .psu-fill {
+      height: 100%;
+      width: 66%;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #5b3fe0, #22d3ee);
+    }
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #24263d;
+      padding-top: 18px;
+    }
+    .total-amt {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 38px;
+      font-weight: 800;
+      color: #22d3ee;
+    }
+    .add-btn {
+      background: #5b3fe0;
+      color: #ffffff;
+      padding: 16px 30px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-04" data-width="1920" data-height="1080">
+    <div class="head-row">
+      <div>
+        <p class="kicker">03 · 9-SLOT CUSTOM PC BUILDER</p>
+        <h2 class="title">Real-Time Compatibility &amp; Wattage Check</h2>
+      </div>
+      <div class="engine-tag">packages/shared · evaluateBuildCompatibility()</div>
+    </div>
+
+    <div class="builder-grid">
+      <div class="slots-panel">
+        <div id="bs-1" class="b-slot">
+          <span class="b-key">01 · Processor (CPU)</span>
+          <span class="b-val">Ryzen 7 7800X3D</span>
+          <span class="b-price">AM5 · 120W TDP</span>
+        </div>
+        <div id="bs-2" class="b-slot">
+          <span class="b-key">02 · Motherboard</span>
+          <span class="b-val">B650M AORUS Elite</span>
+          <span class="b-price">AM5 · DDR5</span>
+        </div>
+        <div id="bs-3" class="b-slot">
+          <span class="b-key">03 · Graphics Card</span>
+          <span class="b-val">RTX 5070 Ti 16GB</span>
+          <span class="b-price">300W · 312mm Length</span>
+        </div>
+        <div id="bs-4" class="b-slot">
+          <span class="b-key">04 · Memory (RAM)</span>
+          <span class="b-val">32GB DDR5 6000MHz</span>
+          <span class="b-price">EXPO Ready</span>
+        </div>
+        <div id="bs-5" class="b-slot">
+          <span class="b-key">05 · Storage (NVMe)</span>
+          <span class="b-val">2TB Gen4 NVMe SSD</span>
+          <span class="b-price">7,400 MB/s</span>
+        </div>
+        <div id="bs-6" class="b-slot">
+          <span class="b-key">06 · Power Supply</span>
+          <span class="b-val">750W 80+ Gold ATX 3.1</span>
+          <span class="b-price">34% Headroom</span>
+        </div>
+        <div id="bs-7" class="b-slot">
+          <span class="b-key">07 · PC Case</span>
+          <span class="b-val">Lancool 207 Mesh</span>
+          <span class="b-price">Max GPU 380mm</span>
+        </div>
+        <div id="bs-8" class="b-slot">
+          <span class="b-key">08 · CPU Cooler</span>
+          <span class="b-val">360mm Liquid AIO</span>
+          <span class="b-price">Rated 280W TDP</span>
+        </div>
+        <div id="bs-9" class="b-slot b-slot-full">
+          <span class="b-key">09 · Gaming Monitor</span>
+          <span class="b-val">AA Tiger 27&Prime; 2K QHD 165Hz IPS</span>
+          <span class="b-price">Optional Display Bundle</span>
+        </div>
+      </div>
+
+      <div class="compat-panel">
+        <div id="s4-status" class="compat-status">
+          <div>
+            <div class="compat-badge">ALL 9 SLOTS COMPATIBLE</div>
+            <div class="compat-sub">Zero socket, RAM, clearance, or PSU errors</div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:22px;color:#34d399;font-weight:700">PASS</div>
+        </div>
+
+        <div class="check-list">
+          <div id="ck-1" class="check-row">
+            <span>CPU &harr; Motherboard Socket</span>
+            <span class="check-ok">AM5 = AM5 &check;</span>
+          </div>
+          <div id="ck-2" class="check-row">
+            <span>RAM &harr; Board Profile</span>
+            <span class="check-ok">DDR5 = DDR5 &check;</span>
+          </div>
+          <div id="ck-3" class="check-row">
+            <span>GPU Length Clearance</span>
+            <span class="check-ok">312mm &le; 380mm &check;</span>
+          </div>
+          <div id="ck-4" class="check-row">
+            <span>Cooler Thermal Rating</span>
+            <span class="check-ok">120W &le; 280W &check;</span>
+          </div>
+        </div>
+
+        <div class="psu-box">
+          <div class="psu-head">
+            <span style="color:#c7cce6">ESTIMATED DRAW: <strong style="color:#f5f6ff">505W</strong></span>
+            <span style="color:#22d3ee">750W PSU · 33% HEADROOM</span>
+          </div>
+          <div class="psu-track">
+            <div id="s4-psu-fill" class="psu-fill"></div>
+          </div>
+        </div>
+
+        <div class="total-bar">
+          <div>
+            <div style="font-size:16px;color:#9aa0bd;font-family:var(--font-mono)">CUSTOM BUILD TOTAL</div>
+            <div class="total-amt">Rs 645,000</div>
+          </div>
+          <div id="s4-cta" class="add-btn">Add Custom Rig to Cart</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+
+    // Populate 9 slots sequentially across first 6 seconds
+    for (let i = 1; i <= 9; i++) {
+      tl.fromTo(`#bs-${i}`, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.4 + (i - 1) * 0.55);
+    }
+
+    // Compatibility checks resolve one by one
+    ["#ck-1", "#ck-2", "#ck-3", "#ck-4"].forEach((sel, idx) => {
+      tl.fromTo(sel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.6 + idx * 0.9);
+    });
+
+    tl.fromTo("#s4-psu-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "expo.out" }, 9.2);
+    // Compatibility pass bell at 10.2s local (44.2s global)
+    tl.fromTo("#s4-status", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 10.2);
+    tl.fromTo("#s4-cta", { backgroundColor: "#5b3fe0" }, { backgroundColor: "#7c5cff", duration: 0.4 }, 11.4);
+
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 13.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-04"] = tl;
+    tl.seek(0);
+  </script>
+</template>

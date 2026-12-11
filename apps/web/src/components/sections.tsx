@@ -21,6 +21,7 @@ import { useStore } from "@/context/StoreContext";
 import { CountUp, GlowCard, Reveal, SectionHeading } from "./ui";
 import { HardwareArt } from "./HardwareArt";
 import { Logo } from "./Navbar";
+import { ProductImage } from "./ProductImage";
 
 /* ---------------- Brand marquee ---------------- */
 export function BrandMarquee() {
@@ -175,7 +176,11 @@ export function Deals() {
               <Reveal key={d.slug} delay={i * 0.06}>
                 <GlowCard className="group flex h-full flex-col p-4">
                   <Link href={`/product/${d.slug}`} className="relative grid aspect-square place-items-center rounded-2xl bg-gradient-to-b from-raised to-bg p-4">
-                    <HardwareArt kind={d.category} className="h-24 w-32 transition-transform duration-300 group-hover:scale-105" />
+                    <ProductImage
+                      product={d}
+                      className="transition-transform duration-300 group-hover:scale-105"
+                      artClassName="h-24 w-32 transition-transform duration-300 group-hover:scale-105"
+                    />
                     {off && <span className="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow-[0_0_16px_#7c5cff]">−{off}%</span>}
                   </Link>
                   <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-lime">{d.brand}</p>

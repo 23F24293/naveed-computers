@@ -1,10 +1,23 @@
+// Naveed Computers – PostgreSQL schema (Neon).
+//
+// Column names mirror the TypeScript types in packages/shared/src/types.ts one-to-one,
+// so the API's in-memory store can be loaded from / persisted to these tables without
+// field mapping. `position` keeps the list order the admin and storefront rely on.
+// Date-like values are stored as text because the app uses several display formats
+// ("2026-12-09", "2026-12-09 13:05", "Never").
+// JSON columns use plain `json` (not `jsonb`) so object key order — e.g. the order specs
+// are shown on product pages — is kept exactly as saved.
+//
+// Apply changes with:  npm run db:push -w packages/db
+
 generator client {
-  provider = "prisma-client-js"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum Role {
@@ -54,55 +67,64 @@ enum DiscountScope {
   ALL
 }
 
+enum CouponType {
+  PERCENT
+  FIXED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model Category {
-  id          String    @id @default(cuid())
-  slug        String    @unique
-  name        String
-  slotLabel   String
-  description String?
-  products    Product[]
-  createdAt   DateTime  @default(now())
+  slug            String   @id
+  name            String
+  slotLabel       String
+  description     String
+  featuredOnBoard Boolean?
+  position        Int      @default(0)
 }
 
 model Brand {
-  id        String    @id @default(cuid())
-  slug      String    @unique
-  name      String
-  featured  Boolean   @default(true)
-  products  Product[]
+  slug     String  @id
+  name     String
+  country  String
+  featured Boolean @default(false)
+  position Int     @default(0)
 }
 
 model Product {
-  id           String        @id @default(cuid())
-  slug         String        @unique
-  sku          String        @unique
-  name         String
-  brandName    String
-  brand        Brand?        @relation(fields: [brandId], references: [id])
-  brandId      String?
-  categorySlug String
-  category     Category?     @relation(fields: [categoryId], references: [id])
-  categoryId   String?
-  price        Int
-  compareAt    Int?
-  stock        Int           @default(0)
-  condition    Condition     @default(NEW)
-  status       ProductStatus @default(PUBLISHED)
-  warranty     String
-  highlights   String[]
-  specs        Json
-  description  String
-  images       String[]
-  rating       Float         @default(4.8)
-  reviewCount  Int           @default(0)
-  featured     Boolean       @default(false)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  id          String        @id
+  slug        String        @unique
+  sku         String
+  name        String
+  brand       String
+  category    String
+  price       Int
+  compareAt   Int?
+  stock       Int           @default(0)
+  condition   Condition     @default(NEW)
+  status      ProductStatus @default(DRAFT)
+  warranty    String
+  highlights  String[]
+  specs       Json @db.Json
+  description String
+  images      String[]
+  rating      Float         @default(0)
+  reviewCount Int           @default(0)
+  featured    Boolean?
+  onSale      Boolean?
+  position    Int           @default(0)
+
+  @@index([category])
+  @@index([status])
 }
 
 model PrebuiltBuild {
-  id          String   @id @default(cuid())
-  slug        String   @unique
+  id          String  @id
+  slug        String  @unique
   name        String
   tier        String
   tagline     String
@@ -116,65 +138,54 @@ model PrebuiltBuild {
   psu         String
   pcCase      String
   cooler      String
-  parts       Json
-  fps         Json
-  inStock     Boolean  @default(true)
-  featured    Boolean  @default(true)
-  warranty    String   @default("1 Year Build + Brand Warranties")
-  createdAt   DateTime @default(now())
+  inStock     Boolean @default(true)
+  featured    Boolean @default(false)
+  warranty    String
+  fps         Json @db.Json
+  position    Int     @default(0)
 }
 
 model DiscountRule {
-  id        String        @id @default(cuid())
-  title     String
-  type      DiscountType
-  value     Int
-  scope     DiscountScope
-  target    String?
-  startsAt  DateTime?
-  endsAt    DateTime?
-  active    Boolean       @default(true)
-  createdAt DateTime      @default(now())
+  id       String        @id
+  title    String
+  type     DiscountType
+  value    Int
+  scope    DiscountScope
+  target   String?
+  startsAt String?
+  endsAt   String?
+  active   Boolean       @default(true)
+  position Int           @default(0)
 }
 
 model Coupon {
-  id         String    @id @default(cuid())
-  code       String    @unique
-  type       String
+  id         String     @id
+  code       String     @unique
+  type       CouponType
   value      Int
-  minOrder   Int       @default(0)
-  usageLimit Int?
-  usedCount  Int       @default(0)
-  expiresAt  DateTime?
-  active     Boolean   @default(true)
+  minOrder   Int        @default(0)
+  usageLimit Int
+  usedCount  Int        @default(0)
+  expiresAt  String
+  active     Boolean    @default(true)
+  position   Int        @default(0)
 }
 
 model BundleDeal {
-  id          String  @id @default(cuid())
+  id          String  @id
   slug        String  @unique
   title       String
   subtitle    String
-  items       Json
+  items       Json @db.Json
   bundlePrice Int
   regularSum  Int
   active      Boolean @default(true)
-}
-
-model Customer {
-  id        String   @id @default(cuid())
-  name      String
-  phone     String   @unique
-  email     String?
-  city      String
-  orders    Order[]
-  createdAt DateTime @default(now())
+  position    Int     @default(0)
 }
 
 model Order {
-  id             String        @id @default(cuid())
+  id             String        @id
   orderNumber    String        @unique
-  customer       Customer?     @relation(fields: [customerId], references: [id])
-  customerId     String?
   customerName   String
   phone          String
   email          String?
@@ -191,64 +202,75 @@ model Order {
   total          Int
   status         OrderStatus   @default(NEW)
   notes          String?
-  items          OrderItem[]
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
+  items          Json @db.Json
+  createdAt      String
+  updatedAt      String
+  position       Int           @default(0)
+
+  @@index([phone])
 }
 
-model OrderItem {
-  id        String @id @default(cuid())
-  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  orderId   String
-  itemType  String
-  itemSlug  String
-  title     String
-  price     Int
-  qty       Int
+model Customer {
+  id          String  @id
+  name        String
+  phone       String
+  email       String?
+  city        String
+  ordersCount Int     @default(0)
+  totalSpent  Int     @default(0)
+  lastOrderAt String
+  position    Int     @default(0)
 }
 
 model Review {
-  id        String   @id @default(cuid())
-  target    String
-  author    String
-  city      String
-  rating    Int
-  comment   String
-  verified  Boolean  @default(true)
-  status    String   @default("PENDING")
-  createdAt DateTime @default(now())
+  id         String       @id
+  target     String
+  targetName String
+  author     String
+  city       String
+  rating     Int
+  comment    String
+  verified   Boolean      @default(false)
+  status     ReviewStatus @default(PENDING)
+  createdAt  String
+  position   Int          @default(0)
+
+  @@index([target])
 }
 
 model CityDelivery {
-  id          String  @id @default(cuid())
-  city        String  @unique
-  fee         Int
-  eta         String
-  codLimit    Int     @default(500000)
-  active      Boolean @default(true)
+  id       String  @id
+  city     String
+  fee      Int
+  eta      String
+  codLimit Int
+  active   Boolean @default(true)
+  position Int     @default(0)
 }
 
 model StaffUser {
-  id           String   @id @default(cuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  role         Role     @default(STAFF)
-  active       Boolean  @default(true)
-  createdAt    DateTime @default(now())
+  id        String  @id
+  name      String
+  email     String  @unique
+  role      Role    @default(STAFF)
+  active    Boolean @default(true)
+  lastLogin String
+  position  Int     @default(0)
 }
 
 model ActivityLog {
-  id        String   @id @default(cuid())
+  id        String @id
   actor     String
   action    String
   entity    String
   detail    String
-  createdAt DateTime @default(now())
+  createdAt String
+  position  Int    @default(0)
 }
 
+/// Singleton documents: "homepage", "policies", "settings".
 model SiteConfig {
   key       String   @id
-  value     Json
+  value     Json @db.Json
   updatedAt DateTime @updatedAt
 }

@@ -25,7 +25,13 @@ export type CategorySlug =
   | "cases"
   | "coolers"
   | "monitors"
-  | "peripherals";
+  | "peripherals"
+  | "keyboards"
+  | "mice"
+  | "audio"
+  | "controllers"
+  | "furniture"
+  | "accessories";
 
 export interface Category {
   slug: CategorySlug;
@@ -80,6 +86,8 @@ export interface Product {
   highlights: string[];
   specs: ProductSpecs;
   description: string;
+  /** Public image paths (e.g. /products/<slug>/1.webp), first is the cover. */
+  images?: string[];
   rating: number;
   reviewCount: number;
   featured?: boolean;

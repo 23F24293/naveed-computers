@@ -1,0 +1,79 @@
+[
+  {
+    "id": "s01",
+    "start": 0,
+    "duration": 10.5,
+    "voiceAt": 0.25,
+    "voice": 9.579
+  },
+  {
+    "id": "s02",
+    "start": 10.5,
+    "duration": 9.733,
+    "voiceAt": 10.75,
+    "voice": 9.029
+  },
+  {
+    "id": "s03",
+    "start": 20.233,
+    "duration": 10.733,
+    "voiceAt": 20.483,
+    "voice": 10.054
+  },
+  {
+    "id": "s04",
+    "start": 30.967,
+    "duration": 13.5,
+    "voiceAt": 31.217,
+    "voice": 12.594
+  },
+  {
+    "id": "s05",
+    "start": 44.467,
+    "duration": 11.967,
+    "voiceAt": 44.717,
+    "voice": 11.184
+  },
+  {
+    "id": "s06",
+    "start": 56.433,
+    "duration": 13.467,
+    "voiceAt": 56.683,
+    "voice": 12.563
+  },
+  {
+    "id": "s07",
+    "start": 69.9,
+    "duration": 7.5,
+    "voiceAt": 70.15,
+    "voice": 6.607
+  },
+  {
+    "id": "s08",
+    "start": 77.4,
+    "duration": 10.733,
+    "voiceAt": 78.25,
+    "voice": 9.411
+  },
+  {
+    "id": "s09",
+    "start": 88.133,
+    "duration": 12.733,
+    "voiceAt": 88.383,
+    "voice": 11.859
+  },
+  {
+    "id": "s10",
+    "start": 100.867,
+    "duration": 12.467,
+    "voiceAt": 101.117,
+    "voice": 11.492
+  },
+  {
+    "id": "s11",
+    "start": 113.333,
+    "duration": 6.667,
+    "voiceAt": 113.583,
+    "voice": 5.313
+  }
+]

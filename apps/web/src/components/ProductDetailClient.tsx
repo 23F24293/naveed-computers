@@ -19,8 +19,8 @@ import { initialSeed, type Product, type Review } from "@naveed/shared";
 import { useStore } from "@/context/StoreContext";
 import { API_BASE } from "@/lib/api";
 import { discountPercent, formatLac, formatPKR, whatsappLink } from "@/lib/format";
-import { HardwareArt } from "./HardwareArt";
 import ProductCard from "./ProductCard";
+import { ProductImage } from "./ProductImage";
 import { GlowCard } from "./ui";
 
 export default function ProductDetailClient({
@@ -35,7 +35,11 @@ export default function ProductDetailClient({
   const { addToCart, toggleWishlist, wishlist, toggleCompare, compare, builds, showToast } = useStore();
   const [qty, setQty] = useState(1);
   const [city, setCity] = useState(initialSeed.cities[0].city);
-  const [tab, setTab] = useState<"specs" | "warranty" | "reviews">("specs");
+  const [tab, setTab] = useState<"overview" | "specs" | "warranty" | "reviews">("specs");
+  const [activeImage, setActiveImage] = useState(0);
+  const images = product.images ?? [];
+  const intro = product.description.split("\n")[0];
+  const hasFullDescription = product.description.trim() !== intro.trim();
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [revName, setRevName] = useState("");
   const [revCity, setRevCity] = useState("Peshawar");
@@ -130,10 +134,18 @@ export default function ProductDetailClient({
       {/* Main grid */}
       <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr]">
         {/* Visual showcase */}
+        <div>
         <div className="glow-card relative grid aspect-[4/3] place-items-center overflow-hidden p-8">
           <div className="absolute inset-0 circuit-bg opacity-60" aria-hidden="true" />
           <div className="absolute h-56 w-56 rounded-full bg-lime/20 blur-3xl animate-breathe" aria-hidden="true" />
-          <HardwareArt kind={product.category} className="relative h-64 w-80 max-w-full" />
+          <div className="relative grid h-full w-full place-items-center">
+            <ProductImage
+              product={product}
+              src={images[activeImage]}
+              eager
+              artClassName="relative h-64 w-80 max-w-full"
+            />
+          </div>
           <div className="absolute left-5 top-5 flex gap-2">
             <span className="rounded-full border border-line bg-bg/85 px-3 py-1 font-mono text-xs text-muted backdrop-blur">
               SKU: {product.sku}
@@ -150,18 +162,44 @@ export default function ProductDetailClient({
             </span>
           )}
         </div>
+        {images.length > 1 && (
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Product photos">
+            {images.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActiveImage(i)}
+                aria-label={`Show photo ${i + 1} of ${images.length}`}
+                aria-pressed={i === activeImage}
+                className={`grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl border bg-surface p-1.5 transition ${
+                  i === activeImage ? "border-lime" : "border-line hover:border-lime/60"
+                }`}
+              >
+                <ProductImage product={product} src={src} />
+              </button>
+            ))}
+          </div>
+        )}
+        </div>
 
         {/* Purchase details */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-lime">{product.brand}</span>
-            <span className="inline-flex items-center gap-1 font-mono text-xs text-lime">
-              <Star size={14} fill="currentColor" aria-hidden="true" /> {product.rating.toFixed(1)} ({reviews.length + product.reviewCount} reviews)
-            </span>
+            {reviews.length + product.reviewCount > 0 && (
+              <span className="inline-flex items-center gap-1 font-mono text-xs text-lime">
+                <Star size={14} fill="currentColor" aria-hidden="true" /> {product.rating.toFixed(1)} ({reviews.length + product.reviewCount} reviews)
+              </span>
+            )}
           </div>
 
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{product.name}</h1>
-          <p className="mt-3 text-muted">{product.description}</p>
+          <p className="mt-3 text-muted">{intro}</p>
+          {hasFullDescription && (
+            <button type="button" onClick={() => setTab("overview")} className="mt-1 font-mono text-xs text-lime hover:underline">
+              Read full description ↓
+            </button>
+          )}
 
           <div className="mt-4 flex flex-wrap gap-2">
             {product.highlights.map((h) => (
@@ -287,7 +325,7 @@ export default function ProductDetailClient({
       {/* Tabs: Specs / Warranty / Reviews */}
       <div className="mt-16">
         <div className="inline-flex rounded-full border border-line bg-surface p-1" role="tablist">
-          {(["specs", "warranty", "reviews"] as const).map((t) => (
+          {((hasFullDescription ? ["overview", "specs", "warranty", "reviews"] : ["specs", "warranty", "reviews"]) as (typeof tab)[]).map((t) => (
             <button
               key={t}
               role="tab"
@@ -303,6 +341,10 @@ export default function ProductDetailClient({
         </div>
 
         <div className="mt-6 rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          {tab === "overview" && (
+            <p className="max-w-3xl whitespace-pre-line text-sm leading-relaxed text-muted">{product.description}</p>
+          )}
+
           {tab === "specs" && (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {Object.entries(product.specs).map(([k, v]) => (

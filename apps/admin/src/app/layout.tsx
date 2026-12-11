@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Oxanium, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Unbounded, Manrope, Geist_Mono } from "next/font/google";
+import { ToastProvider } from "@/components/ui";
 import "./globals.css";
 
-const oxanium = Oxanium({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-oxanium", display: "swap" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-space", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+// Same font families as the storefront (apps/web/src/app/layout.tsx).
+const unbounded = Unbounded({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-unbounded", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-manrope", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Naveed Computers · Admin Command Center",
-  description: "Manage products, prebuilt rigs, discounts, coupons, orders, and storefront content.",
+  title: "Naveed Computers · Admin",
+  description: "Manage products, stock, orders and storefront content.",
 };
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${oxanium.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${unbounded.variable} ${manrope.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -21,7 +23,9 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
           }}
         />
       </head>
-      <body className="min-h-screen overflow-x-hidden">{children}</body>
+      <body className="min-h-screen overflow-x-hidden">
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 }

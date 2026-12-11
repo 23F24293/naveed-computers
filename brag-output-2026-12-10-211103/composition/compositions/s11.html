@@ -1,0 +1,37 @@
+<template>
+  <style>
+
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("assets/fonts/NotoNastaliqUrdu.ttf") format("truetype"); font-weight: 400 700; }
+@font-face { font-family: "Unbounded"; src: url("assets/fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; }
+#root { position: absolute; inset: 0; }
+
+.s11-lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.s11-glow { position: absolute; left: 50%; top: 46%; width: 1100px; height: 700px; margin: -350px 0 0 -550px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(124,92,255,0.35), rgba(34,211,238,0.12) 55%, transparent 75%); }
+.s11-name { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 150px; letter-spacing: -0.02em; color: #f5f6ff; line-height: 1; }
+.s11-name span { color: #22d3ee; }
+.s11-comp { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.62em; color: #9aa0bd; margin-top: 18px; padding-left: 0.62em; }
+.s11-tag { margin-top: 46px; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 58px; text-transform: uppercase;
+  background: linear-gradient(120deg, #7c5cff 0%, #5b8cff 50%, #22d3ee 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.s11-urdu { margin-top: 30px; font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 52px; line-height: 1.7; color: #f5f6ff; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+    <div id="s11-glowc" class="clip" data-start="0" data-duration="6.667" data-track-index="1" style="position:absolute;inset:0;z-index:1"><div id="s11-glow" class="s11-glow"></div></div>
+    <div id="s11-lockc" class="clip s11-lock" data-start="0" data-duration="6.667" data-track-index="2" style="z-index:2">
+      <div id="s11-name" class="s11-name">NAVEED<span>.</span></div>
+      <div id="s11-comp" class="s11-comp">COMPUTERS</div>
+      <div id="s11-tag" class="s11-tag">Built to Dominate.</div>
+      <div id="s11-urdu" class="s11-urdu">آپ کا آن لائن اسٹور، لانچ کے لیے تیار۔</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s11-glow", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.inOut" }, 0);
+    tl.fromTo("#s11-name", { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, 0.3);
+    tl.fromTo("#s11-comp", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.75);
+    tl.fromTo("#s11-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 1.25);
+    tl.fromTo("#s11-urdu", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 1.9);
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

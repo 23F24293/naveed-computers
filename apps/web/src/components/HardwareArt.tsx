@@ -133,6 +133,11 @@ export function HardwareArt({
         </svg>
       );
     case "peripherals":
+    case "keyboards":
+    case "mice":
+    case "audio":
+    case "controllers":
+    case "accessories":
       return (
         <svg viewBox="0 0 180 120" className={`hw-art ${className}`} fill="none" aria-hidden="true">
           <rect x="18" y="34" width="114" height="54" rx="8" fill={BG} stroke={L} strokeWidth="2" />

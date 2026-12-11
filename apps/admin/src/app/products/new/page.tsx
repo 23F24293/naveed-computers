@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import type { CategorySlug, Condition, ProductStatus } from "@naveed/shared";
 import AdminShell from "@/components/AdminShell";
 import { adminFetch, initialSeed } from "@/lib/adminApi";
+import { notifyStockChanged, useToast } from "@/components/ui";
 
 export default function NewProductPage() {
   const router = useRouter();
+  const toast = useToast();
   const [name, setName] = useState("");
   const [brand, setBrand] = useState("ASUS ROG");
   const [category, setCategory] = useState<CategorySlug>("graphics-cards");
@@ -62,11 +64,13 @@ export default function NewProductPage() {
           description,
         }),
       });
-    } catch {
-      // handled gracefully in offline preview
+      notifyStockChanged();
+      toast(`Added “${name}”.`);
+      router.push("/products");
+    } catch (err) {
+      toast(`Couldn't add the product: ${err instanceof Error ? err.message : "API unavailable"}`, "error");
+      setSaving(false);
     }
-    setSaving(false);
-    router.push("/products");
   };
 
   return (

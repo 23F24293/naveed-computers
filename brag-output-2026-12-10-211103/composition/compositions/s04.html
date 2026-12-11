@@ -1,0 +1,54 @@
+<template>
+  <style>
+
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("assets/fonts/NotoNastaliqUrdu.ttf") format("truetype"); font-weight: 400 700; }
+@font-face { font-family: "Unbounded"; src: url("assets/fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; }
+#root { position: absolute; inset: 0; }
+
+#s04-stage { position: absolute; inset: 0; }
+.s04-win { position: absolute; left: 288px; top: 58px; width: 1344px; height: 790px; border-radius: 18px; overflow: hidden;
+  background: #0e0f1c; border: 1px solid #2c2f52; box-shadow: 0 0 0 1px rgba(124,92,255,0.25), 0 30px 90px rgba(0,0,0,0.6), 0 0 120px rgba(124,92,255,0.22); }
+.s04-bar { position: absolute; left: 0; top: 0; right: 0; height: 34px; background: #121427; border-bottom: 1px solid #24263d; display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+.s04-dot { width: 11px; height: 11px; border-radius: 50%; background: #2c2f52; }
+.s04-dot:first-child { background: #7c5cff; } .s04-dot:nth-child(2) { background: #5b8cff; } .s04-dot:nth-child(3) { background: #22d3ee; }
+.s04-tab { margin-left: auto; margin-right: auto; font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 14px; line-height: 2.4; height: 30px; overflow: visible; color: #9aa0bd; padding: 0 18px; border-radius: 999px; background: #0b0c18; border: 1px solid #24263d; display: flex; align-items: center; }
+.s04-view { position: absolute; left: 0; top: 34px; width: 1344px; height: 756px; overflow: hidden; }
+.s04-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.s04-cam img { display: block; }
+.s04-hl { position: absolute; border: 4px solid #22d3ee; border-radius: 12px; box-shadow: 0 0 24px rgba(34,211,238,0.55), inset 0 0 18px rgba(34,211,238,0.18); }
+.s04-cursor { position: absolute; width: 46px; height: 46px; }
+.s04-cap { position: absolute; left: 160px; right: 160px; top: 860px; display: flex; justify-content: center; }
+.s04-cap p { font-family: "Noto Nastaliq Urdu", serif; direction: rtl; font-size: 40px; line-height: 2.65; color: #f5f6ff; text-align: center; padding: 0 34px; border-right: 5px solid #7c5cff; border-left: 5px solid #22d3ee; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div id="s04-sh1" class="clip" data-start="0" data-duration="6.75" data-track-index="1" style="position:absolute;inset:0;z-index:1">
+      <div id="s04-sh1-win" class="s04-win">
+        <div class="s04-bar"><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-tab" data-layout-ignore>ویب سائٹ</span></div>
+        <div class="s04-view" data-layout-allow-overflow><div id="s04-sh1-cam" class="s04-cam" style="width:1920px;height:9560px"><img src="assets/shots/web-home-full.png" width="1920" height="9560" alt=""></div></div>
+      </div>
+    </div>
+    <div id="s04-sh2" class="clip" data-start="6.75" data-duration="6.75" data-track-index="1" style="position:absolute;inset:0;z-index:2">
+      <div id="s04-sh2-win" class="s04-win">
+        <div class="s04-bar"><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-dot"></span><span class="s04-tab" data-layout-ignore>ویب سائٹ</span></div>
+        <div class="s04-view" data-layout-allow-overflow><div id="s04-sh2-cam" class="s04-cam" style="width:1920px;height:1080px"><img src="assets/shots/web-builds.png" width="1920" height="1080" alt=""></div></div>
+      </div>
+    </div>
+    <div id="s04-cap1" class="clip s04-cap" data-start="0.54" data-duration="5.92" data-track-index="2" style="z-index:20"><p id="s04-cap1-t">بجٹ بتائیں، ایف پی ایس دیکھیں</p></div>
+    <div id="s04-cap2" class="clip s04-cap" data-start="7.155" data-duration="6.325" data-track-index="2" style="z-index:20"><p id="s04-cap2-t">تیار گیمنگ پی سی، چوبیس گھنٹے ٹیسٹ شدہ</p></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s04-sh1-win", { opacity: 0, y: 40, scale: 0.97, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#s04-sh1-cam", { scale: 0.735, x: -33.6, y: -3605.7 }, { scale: 0.735, x: -33.6, y: -3870.3, duration: 6.75, ease: "power1.inOut" }, 0);
+    tl.to("#s04-sh1-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 6.53);
+    tl.fromTo("#s04-sh2-win", { opacity: 0, y: 0, scale: 1.02, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 6.75);
+    tl.fromTo("#s04-sh2-cam", { scale: 0.7, x: 0, y: 0 }, { scale: 0.784, x: -80.6, y: -90.7, duration: 6.75, ease: "power1.inOut" }, 6.75);
+    tl.to("#s04-sh2-win", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 13.28);
+    tl.fromTo("#s04-cap1-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.54);
+    tl.to("#s04-cap1-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 6.26);
+    tl.fromTo("#s04-cap2-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 7.155);
+    tl.to("#s04-cap2-t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 13.28);
+    window.__timelines["s04"] = tl;
+  </script>
+</template>

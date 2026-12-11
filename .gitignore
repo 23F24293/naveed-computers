@@ -4,6 +4,8 @@ out
 dist
 .env
 .env.local
+packages/db/src/generated
 *.log
 next-env.d.ts
 *.tsbuildinfo
+.hyperframes

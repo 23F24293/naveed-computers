@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   Cpu,
@@ -10,7 +9,6 @@ import {
   Home,
   Minus,
   Plus,
-  Search,
   ShoppingBag,
   ShoppingCart,
   Trash2,
@@ -153,105 +151,7 @@ export function CartDrawer() {
   );
 }
 
-export function SearchModal() {
-  const { searchOpen, setSearchOpen, products, builds } = useStore();
-  const [query, setQuery] = useState("");
-  const router = useRouter();
-
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return { products: products.slice(0, 4), builds: builds.slice(0, 2) };
-    return {
-      products: products
-        .filter((p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
-        .slice(0, 5),
-      builds: builds
-        .filter((b) => b.name.toLowerCase().includes(q) || b.gpu.toLowerCase().includes(q) || b.cpu.toLowerCase().includes(q))
-        .slice(0, 3),
-    };
-  }, [query, products, builds]);
-
-  if (!searchOpen) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-20" role="dialog" aria-modal="true" aria-label="Search store">
-      <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setSearchOpen(false)} />
-      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-lime/40 bg-surface shadow-[0_0_50px_rgb(124_92_255/0.18)]">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSearchOpen(false);
-            router.push(`/search?q=${encodeURIComponent(query)}`);
-          }}
-          className="flex items-center gap-3 border-b border-line px-5 py-4"
-        >
-          <Search size={18} className="text-lime" aria-hidden="true" />
-          <input
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search RTX 5070, Ryzen 7800X3D, DDR5, monitors..."
-            className="w-full bg-transparent text-base text-fg outline-none placeholder:text-muted"
-          />
-          <button
-            type="button"
-            onClick={() => setSearchOpen(false)}
-            className="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted hover:text-fg"
-          >
-            ESC
-          </button>
-        </form>
-
-        <div className="max-h-[60vh] overflow-y-auto p-5 space-y-5">
-          {matches.builds.length > 0 && (
-            <div>
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-lime">Prebuilt Rigs</p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {matches.builds.map((b) => (
-                  <Link
-                    key={b.slug}
-                    href={`/builds/${b.slug}`}
-                    onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between rounded-2xl border border-line bg-bg/70 px-4 py-3 hover:border-lime"
-                  >
-                    <div>
-                      <p className="font-display font-bold italic">{b.name}</p>
-                      <p className="font-mono text-[11px] text-muted">{b.gpu}</p>
-                    </div>
-                    <span className="font-mono text-sm font-bold text-lime">{formatLac(b.price)}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div>
-            <p className="mb-2 font-mono text-[11px] uppercase tracking-widest text-muted">Hardware Parts</p>
-            <ul className="space-y-2">
-              {matches.products.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/product/${p.slug}`}
-                    onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between rounded-2xl border border-line bg-bg/60 px-4 py-2.5 hover:border-lime"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{p.name}</p>
-                      <p className="font-mono text-[11px] text-muted">
-                        {p.brand} · {p.highlights[0]}
-                      </p>
-                    </div>
-                    <span className="ml-4 shrink-0 font-mono text-sm font-bold text-lime">{formatPKR(p.price)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+export { SearchModal } from "./SearchModal";
 
 export function ToastBanner() {
   const { toast, compare } = useStore();

@@ -78,7 +78,7 @@ export default function DiscountsPage() {
           </div>
           <div className="rounded-2xl border border-line bg-bg/60 p-4">
             <p className="font-mono text-[10px] uppercase text-muted">Live Badge Preview</p>
-            <span className="mt-2 inline-block rounded-full bg-lime px-3 py-1 font-mono text-xs font-bold text-white shadow-[0_0_16px_#ff2e54]">
+            <span className="mt-2 inline-block rounded-full bg-lime px-3 py-1 font-mono text-xs font-bold text-white">
               {type === "PERCENT" ? `−${value}% OFF` : `SAVE ${formatPKR(value)}`}
             </span>
           </div>

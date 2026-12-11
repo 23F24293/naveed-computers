@@ -5,7 +5,7 @@ import { GitCompareArrows, Heart, ShoppingCart } from "lucide-react";
 import type { Product } from "@naveed/shared";
 import { discountPercent, formatLac, formatPKR } from "@/lib/format";
 import { useStore } from "@/context/StoreContext";
-import { HardwareArt } from "./HardwareArt";
+import { ProductImage } from "./ProductImage";
 import { GlowCard } from "./ui";
 
 export default function ProductCard({
@@ -39,7 +39,11 @@ export default function ProductCard({
           href={`/product/${product.slug}`}
           className="relative grid h-36 w-full shrink-0 place-items-center rounded-2xl bg-gradient-to-b from-raised to-bg p-4 sm:w-48"
         >
-          <HardwareArt kind={product.category} className="h-24 w-36 transition-transform duration-300 group-hover:scale-105" />
+          <ProductImage
+            product={product}
+            className="transition-transform duration-300 group-hover:scale-105"
+            artClassName="h-24 w-36 transition-transform duration-300 group-hover:scale-105"
+          />
           {off && (
             <span className="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-0.5 font-mono text-[11px] font-bold text-black">
               −{off}%
@@ -107,7 +111,11 @@ export default function ProductCard({
       <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-gradient-to-b from-raised to-bg p-4">
         <div className="absolute h-20 w-20 rounded-full bg-lime/15 blur-2xl transition group-hover:bg-lime/30" aria-hidden="true" />
         <Link href={`/product/${product.slug}`} className="relative grid h-full w-full place-items-center">
-          <HardwareArt kind={product.category} className="h-28 w-44 transition-transform duration-500 group-hover:scale-105" />
+          <ProductImage
+            product={product}
+            className="transition-transform duration-500 group-hover:scale-105"
+            artClassName="h-28 w-44 transition-transform duration-500 group-hover:scale-105"
+          />
         </Link>
         {off && (
           <span className="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 font-mono text-[11px] font-bold text-white shadow-[0_0_16px_#7c5cff]">

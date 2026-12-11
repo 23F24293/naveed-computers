@@ -3,8 +3,11 @@ import cors from "cors";
 import helmet from "helmet";
 import { z } from "zod";
 import { evaluateBuildCompatibility, type OrderStatus, type Product } from "@naveed/shared";
-import { getDb, logActivity, saveDb } from "./store";
+import { flushDb, getDb, initDb, logActivity, saveDb } from "./store";
 import { requireAdmin, signToken, type AuthedRequest } from "./auth";
+
+/** Products with this many units or fewer are "running low" (matches the admin UI). */
+const LOW_STOCK_THRESHOLD = 5;
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
@@ -327,7 +330,8 @@ app.get("/admin/dashboard", requireAdmin(), (_req, res) => {
   const db = getDb();
   const revenueTotal = db.orders.filter((o) => o.status !== "RETURNED").reduce((s, o) => s + o.total, 0);
   const pendingCod = db.orders.filter((o) => o.paymentMethod === "COD" && !o.codVerified).length;
-  const lowStock = db.products.filter((p) => p.stock <= 5);
+  // Hidden (DRAFT) products aren't for sale, so they don't need stock reminders.
+  const lowStock = db.products.filter((p) => p.status !== "DRAFT" && p.stock <= LOW_STOCK_THRESHOLD);
   res.json({
     metrics: {
       revenueTotal,
@@ -346,6 +350,54 @@ app.get("/admin/dashboard", requireAdmin(), (_req, res) => {
 
 app.get("/admin/products", requireAdmin(), (_req, res) => {
   res.json({ items: getDb().products });
+});
+
+// Lightweight counts for the admin's stock badge and reminder banner.
+app.get("/admin/stock-summary", requireAdmin(), (_req, res) => {
+  const forSale = getDb().products.filter((p) => p.status !== "DRAFT");
+  res.json({
+    threshold: LOW_STOCK_THRESHOLD,
+    outOfStock: forSale.filter((p) => p.stock <= 0).length,
+    lowStock: forSale.filter((p) => p.stock > 0 && p.stock <= LOW_STOCK_THRESHOLD).length,
+  });
+});
+
+// Set the same stock quantity on many products (e.g. after a stock count).
+app.post("/admin/products/bulk-stock", requireAdmin(["OWNER", "MANAGER"]), (req: AuthedRequest, res) => {
+  const { ids, stock } = (req.body ?? {}) as { ids?: unknown; stock?: unknown };
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string") || typeof stock !== "number" || !Number.isInteger(stock) || stock < 0) {
+    res.status(400).json({ error: "ids (string[]) and a whole-number stock of 0 or more are required" });
+    return;
+  }
+  const db = getDb();
+  const wanted = new Set(ids as string[]);
+  let changed = 0;
+  for (const p of db.products) {
+    if (!wanted.has(p.id)) continue;
+    p.stock = stock;
+    // Drafts stay hidden; for-sale products follow their stock.
+    if (p.status !== "DRAFT") p.status = stock > 0 ? "PUBLISHED" : "OUT_OF_STOCK";
+    changed++;
+  }
+  saveDb(db);
+  logActivity(req.user!.name, "PRODUCT_BULK_STOCK", `${changed} products`, `Set stock to ${stock}`);
+  res.json({ changed, items: db.products });
+});
+
+app.post("/admin/products/bulk-delete", requireAdmin(["OWNER"]), (req: AuthedRequest, res) => {
+  const { ids } = (req.body ?? {}) as { ids?: unknown };
+  if (!Array.isArray(ids) || ids.length === 0 || ids.some((id) => typeof id !== "string")) {
+    res.status(400).json({ error: "ids (string[]) is required" });
+    return;
+  }
+  const db = getDb();
+  const wanted = new Set(ids as string[]);
+  const before = db.products.length;
+  db.products = db.products.filter((p) => !wanted.has(p.id));
+  const removed = before - db.products.length;
+  saveDb(db);
+  logActivity(req.user!.name, "PRODUCT_BULK_DELETE", `${removed} products`, "Removed from catalog");
+  res.json({ removed, items: db.products });
 });
 
 app.post("/admin/products", requireAdmin(["OWNER", "MANAGER"]), (req: AuthedRequest, res) => {
@@ -377,6 +429,7 @@ app.post("/admin/products", requireAdmin(["OWNER", "MANAGER"]), (req: AuthedRequ
     highlights: body.highlights || [],
     specs: body.specs || {},
     description: body.description || "",
+    images: Array.isArray(body.images) ? body.images.filter((s): s is string => typeof s === "string") : [],
     rating: 5.0,
     reviewCount: 0,
     featured: Boolean(body.featured),
@@ -386,6 +439,29 @@ app.post("/admin/products", requireAdmin(["OWNER", "MANAGER"]), (req: AuthedRequ
   logActivity(req.user!.name, "PRODUCT_CREATE", product.name, `Added at Rs ${product.price.toLocaleString("en-PK")}`);
   saveDb(db);
   res.status(201).json({ product });
+});
+
+// Bulk status change (e.g. publish many imported DRAFT products at once).
+// Must be registered before "/admin/products/:id" style routes that could shadow it.
+app.post("/admin/products/bulk-status", requireAdmin(["OWNER", "MANAGER"]), (req: AuthedRequest, res) => {
+  const { ids, status } = (req.body ?? {}) as { ids?: unknown; status?: unknown };
+  const allowed = ["PUBLISHED", "DRAFT", "OUT_OF_STOCK"] as const;
+  if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string") || !allowed.includes(status as (typeof allowed)[number])) {
+    res.status(400).json({ error: "ids (string[]) and status (PUBLISHED | DRAFT | OUT_OF_STOCK) are required" });
+    return;
+  }
+  const db = getDb();
+  const wanted = new Set(ids as string[]);
+  let changed = 0;
+  for (const p of db.products) {
+    if (wanted.has(p.id) && p.status !== status) {
+      p.status = status as Product["status"];
+      changed++;
+    }
+  }
+  saveDb(db);
+  logActivity(req.user!.name, "PRODUCT_BULK_STATUS", `${changed} products`, `Set status ${status}`);
+  res.json({ changed, items: db.products });
 });
 
 app.put("/admin/products/:id", requireAdmin(["OWNER", "MANAGER"]), (req: AuthedRequest, res) => {
@@ -635,7 +711,20 @@ app.put("/admin/settings", requireAdmin(["OWNER"]), (req: AuthedRequest, res) =>
   res.json({ settings: db.settings });
 });
 
-app.listen(PORT, () => {
-  getDb();
-  console.log(`Naveed Computers API running on http://localhost:${PORT}`);
-});
+initDb()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Naveed Computers API running on http://localhost:${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Could not load the store database:", err);
+    process.exit(1);
+  });
+
+// Finish queued database writes before exiting.
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  process.on(signal, () => {
+    flushDb().finally(() => process.exit(0));
+  });
+}

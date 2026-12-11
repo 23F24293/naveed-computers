@@ -5,11 +5,13 @@ import { MessageCircle, Printer } from "lucide-react";
 import type { Order, OrderStatus } from "@naveed/shared";
 import AdminShell from "@/components/AdminShell";
 import { adminFetch, formatPKR, initialSeed } from "@/lib/adminApi";
+import { useToast } from "@/components/ui";
 
 const FLOW: OrderStatus[] = ["NEW", "CONFIRMED", "BUILDING", "TESTING", "SHIPPED", "DELIVERED", "RETURNED"];
 
 export default function AdminOrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const toast = useToast();
   const [order, setOrder] = useState<Order | null>(
     () => initialSeed.orders.find((o) => o.orderNumber === id || o.id === id) ?? null
   );
@@ -22,15 +24,16 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ id:
   if (!order) return <AdminShell title="Order Detail"><div className="panel p-6">Order not found</div></AdminShell>;
 
   const updateOrder = async (patch: Partial<Order>) => {
-    const next = { ...order, ...patch };
-    setOrder(next);
+    const prev = order;
+    setOrder({ ...order, ...patch });
     try {
       await adminFetch(`/admin/orders/${order.id}`, { method: "PUT", body: JSON.stringify(patch) });
-    } catch {
-      // local fallback
+      setSavedMsg(true);
+      setTimeout(() => setSavedMsg(false), 1800);
+    } catch (err) {
+      setOrder(prev);
+      toast(`Couldn't update the order: ${err instanceof Error ? err.message : "API unavailable"}`, "error");
     }
-    setSavedMsg(true);
-    setTimeout(() => setSavedMsg(false), 1800);
   };
 
   const waUrl = `https://wa.me/${order.phone.replace(/\D/g, "").replace(/^0/, "92")}?text=${encodeURIComponent(

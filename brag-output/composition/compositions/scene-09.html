@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 58px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-body, "Inter", sans-serif);
+      color: #f5f6ff;
+    }
+    .kicker {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 18px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #22d3ee;
+    }
+    .title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 48px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+      margin-top: 26px;
+    }
+    .mod-card {
+      border: 1px solid #24263d;
+      background: #0e0f1c;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .mod-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #24263d;
+      padding-bottom: 12px;
+    }
+    .mod-title {
+      font-family: var(--font-display, "Outfit", sans-serif);
+      font-size: 27px;
+      font-weight: 700;
+    }
+    .mod-route {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 15px;
+      color: #22d3ee;
+    }
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #161829;
+      border: 1px solid #24263d;
+      padding: 13px 18px;
+      font-size: 19px;
+    }
+    .mono-val {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 17px;
+      font-weight: 700;
+      color: #34d399;
+    }
+    .role-pill {
+      font-family: var(--font-mono, "JetBrains Mono", monospace);
+      font-size: 15px;
+      padding: 4px 12px;
+      border: 1px solid #7c5cff;
+      color: #b4a2ff;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-09" data-width="1920" data-height="1080">
+    <div>
+      <p class="kicker">08 · GROWTH ENGINE, LOGISTICS &amp; GOVERNANCE</p>
+      <h2 class="title">Promotions, Delivery Matrix &amp; Role-Based Team Control</h2>
+    </div>
+
+    <div class="grid-2x2">
+      <div id="m-card-1" class="mod-card">
+        <div class="mod-head">
+          <span class="mod-title">Discounts &amp; Promo Coupons</span>
+          <span class="mod-route">/discounts · /coupons</span>
+        </div>
+        <div class="data-row">
+          <span>Weekend GPU Drop (Category: graphics-cards)</span>
+          <span class="mono-val">10% OFF · ACTIVE</span>
+        </div>
+        <div class="data-row">
+          <span>Coupon: WELCOME5K (Min Rs 50,000)</span>
+          <span class="mono-val" style="color:#22d3ee">Rs 5,000 · 14/50</span>
+        </div>
+      </div>
+
+      <div id="m-card-2" class="mod-card">
+        <div class="mod-head">
+          <span class="mod-title">Bundle Deals &amp; Homepage CMS</span>
+          <span class="mod-route">/bundles · /homepage</span>
+        </div>
+        <div class="data-row">
+          <span>Combo: VIPER PC + 27&Prime; 2K 165Hz Monitor</span>
+          <span class="mono-val">SAVE Rs 20,000</span>
+        </div>
+        <div class="data-row">
+          <span>No-Code Hero Copy, Reels Strip &amp; FAQ Editor</span>
+          <span class="mono-val" style="color:#b4a2ff">LIVE SYNC</span>
+        </div>
+      </div>
+
+      <div id="m-card-3" class="mod-card">
+        <div class="mod-head">
+          <span class="mod-title">Pakistan City Delivery Matrix</span>
+          <span class="mod-route">/delivery</span>
+        </div>
+        <div class="data-row">
+          <span>Peshawar / Nowshera · Rider Dispatch</span>
+          <span class="mono-val">Same Day · Rs 500</span>
+        </div>
+        <div class="data-row">
+          <span>Lahore · Karachi · Islamabad · 50+ Cities</span>
+          <span class="mono-val" style="color:#22d3ee">TCS · COD Ceiling</span>
+        </div>
+      </div>
+
+      <div id="m-card-4" class="mod-card">
+        <div class="mod-head">
+          <span class="mod-title">Staff Roles &amp; Audit Activity Log</span>
+          <span class="mod-route">/staff · /settings</span>
+        </div>
+        <div class="data-row">
+          <span>OWNER · MANAGER · STAFF</span>
+          <span class="role-pill">RBAC ENFORCED</span>
+        </div>
+        <div class="data-row">
+          <span>Price, Stock &amp; Order Audit Trail + Bank / WhatsApp</span>
+          <span class="mono-val" style="color:#34d399">LOGGED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    // beat-locked: 96.55s strong cue (~1.55s local)
+    tl.fromTo("#m-card-1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.0);
+    tl.fromTo("#m-card-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 3.2);
+    tl.fromTo("#m-card-3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 5.8);
+    tl.fromTo("#m-card-4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 8.4);
+
+    // Subtle focus sweep across cards so screen stays active through 13.6s
+    tl.fromTo("#m-card-1", { borderColor: "#24263d" }, { borderColor: "#22d3ee", duration: 0.4 }, 10.4);
+    tl.fromTo("#m-card-4", { borderColor: "#24263d" }, { borderColor: "#7c5cff", duration: 0.4 }, 11.4);
+
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.in" }, 13.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-09"] = tl;
+    tl.seek(0);
+  </script>
+</template>

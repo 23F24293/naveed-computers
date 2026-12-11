@@ -285,6 +285,11 @@ body {
   outline-offset: 3px;
 }
 
+/* The search popup's field shows focus through its divider line instead (see SearchModal). */
+.search-field:focus-visible {
+  outline: none;
+}
+
 /* Faint drifting circuit grid behind the page */
 .circuit-bg {
   background-image:

@@ -67,7 +67,7 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 const STORAGE_KEY = "naveed_store_v1";
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [products, setProducts] = useState<Product[]>(initialSeed.products);
+  const [products, setProducts] = useState<Product[]>(() => initialSeed.products.filter((p) => p.status !== "DRAFT"));
   const [builds, setBuilds] = useState<PrebuiltBuild[]>(initialSeed.builds);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
