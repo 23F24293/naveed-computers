@@ -1,6 +1,6 @@
 "use client";
 
-import type { BuilderSelection } from "@naveed/shared";
+import { psuWattageOf, type BuilderSelection } from "@naveed/shared";
 
 const L = "var(--scene-stroke)";
 
@@ -220,7 +220,9 @@ export default function BuilderRigDiagram({
           filter={active("psu") ? "url(#bNeon)" : undefined}
         />
         <text x="306" y="297" textAnchor="middle" fontFamily="var(--font-geist-mono)" fontSize="11" fontWeight="700" fill={active("psu") ? L : "#71717a"}>
-          {sel.psu ? `PSU · ${sel.psu.specs.wattage}W ${sel.psu.specs.efficiency || ""}` : "POWER SUPPLY (PSU)"}
+          {sel.psu
+            ? `PSU · ${psuWattageOf(sel.psu) ? `${psuWattageOf(sel.psu)}W ` : ""}${sel.psu.specs.efficiency || ""}`.trim()
+            : "POWER SUPPLY (PSU)"}
         </text>
       </g>
 

@@ -27,6 +27,27 @@ export interface CompatibilityResult {
   issues: CompatibilityIssue[];
 }
 
+/**
+ * A PSU's rated wattage. Uses specs.wattage when set; imported catalog items often lack it,
+ * so fall back to the wattage written in the name or highlights (e.g. "MWE Gold 1250 V2 1250W").
+ * Returns 0 when it cannot be determined.
+ */
+export function psuWattageOf(psu?: Product): number {
+  if (!psu) return 0;
+  const spec = Number(psu.specs?.wattage);
+  if (Number.isFinite(spec) && spec > 0) return spec;
+  const text = [psu.name, ...(psu.highlights ?? [])].join(" ");
+  const pick = (re: RegExp, ok: (w: number) => boolean) => {
+    const ws = [...text.matchAll(re)].map((m) => Number(m[1])).filter(ok);
+    return ws.length ? Math.max(...ws) : 0;
+  };
+  // "750W", "EG1000W", "500 Watt"
+  const explicit = pick(/(?<!\d)(\d{3,4})\s?(?:W|Watts?)\b/gi, (w) => w >= 200 && w <= 2000);
+  if (explicit) return explicit;
+  // Model numbers that carry the rating: "RM1000e", "N500", "Attis 650X", "CX750M"
+  return pick(/(?<!\d)(\d{3,4})(?!\d)/g, (w) => w >= 300 && w <= 1600 && w % 50 === 0);
+}
+
 export function evaluateBuildCompatibility(sel: BuilderSelection): CompatibilityResult {
   const issues: CompatibilityIssue[] = [];
 
@@ -35,7 +56,7 @@ export function evaluateBuildCompatibility(sel: BuilderSelection): Compatibility
   const baseSystemWatts = sel.motherboard || sel.ram || sel.storage ? 85 : 0;
   const estimatedWattage = cpuTdp + gpuTdp + baseSystemWatts;
   const recommendedPsuWatts = estimatedWattage > 0 ? Math.ceil((estimatedWattage * 1.35) / 50) * 50 : 0;
-  const psuWattage = Number(sel.psu?.specs.wattage ?? 0);
+  const psuWattage = psuWattageOf(sel.psu);
   const headroomPercent =
     psuWattage > 0 && estimatedWattage > 0
       ? Math.max(0, Math.round(((psuWattage - estimatedWattage) / psuWattage) * 100))
@@ -77,7 +98,8 @@ export function evaluateBuildCompatibility(sel: BuilderSelection): Compatibility
     }
   }
 
-  if (sel.psu && estimatedWattage > 0) {
+  // Unknown wattage (0) can't be checked, so it is not reported as underpowered.
+  if (sel.psu && psuWattage > 0 && estimatedWattage > 0) {
     if (psuWattage < estimatedWattage) {
       issues.push({
         severity: "error",
