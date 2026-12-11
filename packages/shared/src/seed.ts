@@ -19,6 +19,7 @@ export const initialSeed: StoreDatabase = {
     { slug: "controllers", name: "Controllers & Wheels", slotLabel: "XINPUT", description: "Wireless controllers, gamepads and racing wheels.", featuredOnBoard: false },
     { slug: "furniture", name: "Gaming Chairs & Desks", slotLabel: "ERGO", description: "Ergonomic gaming chairs and desks.", featuredOnBoard: false },
     { slug: "accessories", name: "Accessories", slotLabel: "MISC I/O", description: "Cables, adapters, monitor arms, laptop coolers and more.", featuredOnBoard: false },
+    { slug: "gaming-pcs", name: "Gaming PCs", slotLabel: "FULL SYSTEM", description: "Complete, ready-to-play gaming PCs, assembled and tested.", featuredOnBoard: false },
   ],
   brands: [
     { slug: "nvidia", name: "NVIDIA", country: "USA", featured: true },
